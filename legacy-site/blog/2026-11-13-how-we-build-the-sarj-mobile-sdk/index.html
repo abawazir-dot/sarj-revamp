@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <meta name="color-scheme" content="light dark"> <meta name="theme-color" content="#111014"> <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"> <meta name="theme-color" content="#111014" media="(prefers-color-scheme: dark)"> <meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://sarj.ai/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"><link rel="icon" type="image/x-icon" href="/blog/favicon.ico?v=sarj-ai-20260810" sizes="any"> <link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16.png?v=sarj-ai-20260810"> <link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32.png?v=sarj-ai-20260810"> <link rel="icon" type="image/png" sizes="48x48" href="/blog/favicon-48.png?v=sarj-ai-20260810"> <link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png?v=sarj-ai-20260810"> <link rel="manifest" href="/blog/site.webmanifest?v=sarj-ai-20260810"> <style>@font-face{font-family:Geist-5bca48a19b03ffee;src:url("/blog/_astro/fonts/3ef2e4bee4a65258.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:"Geist-5bca48a19b03ffee fallback: Arial";src:local("Arial");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:104.7553%;ascent-override:95.9379%;descent-override:28.1609%;line-gap-override:0%;}:root{--font-geist:Geist-5bca48a19b03ffee,"Geist-5bca48a19b03ffee fallback: Arial",ui-sans-serif,system-ui,sans-serif;}</style> <style>@font-face{font-family:Newsreader-1529d79b3dec4d7e;src:url("/blog/_astro/fonts/6e9eb6a43d052e14.woff2") format("woff2");font-display:swap;font-weight:200 800;font-style:normal;}@font-face{font-family:Newsreader-1529d79b3dec4d7e;src:url("/blog/_astro/fonts/41451b6ab632259b.woff2") format("woff2");font-display:swap;font-weight:200 800;font-style:italic;}@font-face{font-family:"Newsreader-1529d79b3dec4d7e fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:200 800;font-style:normal;size-adjust:100.6769%;ascent-override:73.0058%;descent-override:26.3218%;line-gap-override:0%;}@font-face{font-family:"Newsreader-1529d79b3dec4d7e fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:200 800;font-style:italic;size-adjust:100.6769%;ascent-override:73.0058%;descent-override:26.3218%;line-gap-override:0%;}:root{--font-newsreader:Newsreader-1529d79b3dec4d7e,"Newsreader-1529d79b3dec4d7e fallback: Times New Roman",Georgia,serif;}</style> <style>@font-face{font-family:"Geist Mono-ad2f17361333e7ca";src:url("/blog/_astro/fonts/92ebe19a309fef75.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:"Geist Mono-ad2f17361333e7ca fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:99.9837%;ascent-override:100.5164%;descent-override:29.5048%;}:root{--font-geist-mono:"Geist Mono-ad2f17361333e7ca","Geist Mono-ad2f17361333e7ca fallback: Courier New",ui-monospace,monospace;}</style>  <link rel="canonical" href="https://sarj.ai/blog/2026-11-13-how-we-build-the-sarj-mobile-sdk/"> <title>How we build the Sarj mobile SDK | Sarj AI Blog</title> <meta name="title" content="How we build the Sarj mobile SDK | Sarj AI Blog"> <meta name="description" content="How we build mobile SDKs that drop into our clients' apps, and what we've learned along the way."> <meta name="robots" content="index, follow, max-image-preview:large"> <meta name="author" content="Shahbaz Sajjad"> <meta property="og:type" content="article"><meta property="og:url" content="https://sarj.ai/blog/2026-11-13-how-we-build-the-sarj-mobile-sdk/"><meta property="og:title" content="How we build the Sarj mobile SDK"><meta property="og:description" content="How we build mobile SDKs that drop into our clients' apps, and what we've learned along the way."><meta property="og:image" content="https://sarj.ai/blog/og/2026-11-13-how-we-build-the-sarj-mobile-sdk.png"><meta property="og:site_name" content="Sarj AI Blog"><meta property="og:locale" content="en_US"> <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="How we build the Sarj mobile SDK"> <meta property="article:published_time" content="2026-11-13T00:00:00.000Z">  <meta property="article:author" content="Shahbaz Sajjad"> <meta name="twitter:card" content="summary_large_image"><meta name="twitter:url" content="https://sarj.ai/blog/2026-11-13-how-we-build-the-sarj-mobile-sdk/"><meta name="twitter:title" content="How we build the Sarj mobile SDK"><meta name="twitter:description" content="How we build mobile SDKs that drop into our clients' apps, and what we've learned along the way."><meta name="twitter:image" content="https://sarj.ai/blog/og/2026-11-13-how-we-build-the-sarj-mobile-sdk.png"> <link rel="alternate" type="application/rss+xml" title="Sarj AI Blog" href="/blog/rss.xml"> <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://sarj.ai/blog/2026-11-13-how-we-build-the-sarj-mobile-sdk/#article","headline":"How we build the Sarj mobile SDK","description":"How we build mobile SDKs that drop into our clients' apps, and what we've learned along the way.","datePublished":"2026-11-13T00:00:00.000Z","dateModified":"2026-11-13T00:00:00.000Z","inLanguage":"en","image":{"@type":"ImageObject","url":"https://sarj.ai/blog/og/2026-11-13-how-we-build-the-sarj-mobile-sdk.png","width":1200,"height":630},"author":{"@type":"Person","name":"Shahbaz Sajjad"},"publisher":{"@type":"Organization","name":"Sarj AI","url":"https://sarj.ai"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://sarj.ai/blog/2026-11-13-how-we-build-the-sarj-mobile-sdk/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Articles","item":"https://sarj.ai/blog/"},{"@type":"ListItem","position":2,"name":"How we build the Sarj mobile SDK"}]}</script>  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;61184be2af4740fc9eed922e5f9d5067&quot;}"></script> <script>
+  function toggleTheme(dark) {
+    const root = document.documentElement;
+    if (root.classList.contains("dark") !== dark) {
+      const css = document.createElement("style");
+      css.appendChild(document.createTextNode("* { transition: none !important; }"));
+      document.head.appendChild(css);
+      root.classList.toggle("dark", dark);
+      void window.getComputedStyle(css).opacity;
+      document.head.removeChild(css);
+    }
+    const button = document.getElementById("theme-toggle");
+    if (button) {
+      button.setAttribute("aria-pressed", dark ? "true" : "false");
+      button.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+  }
+
+  function readThemePreference() {
+    const cached = window.__sarjThemePreference;
+    if (cached === "dark" || cached === "light" || cached === "system") return cached;
+    let selected;
+    try {
+      selected = window.localStorage.getItem("theme");
+    } catch {
+      selected = "system";
+    }
+    window.__sarjThemePreference = selected === "dark" || selected === "light" ? selected : "system";
+    return window.__sarjThemePreference;
+  }
+
+  function preloadTheme() {
+    const selected = readThemePreference();
+    toggleTheme(selected === "dark" || (selected === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches));
+  }
+  preloadTheme();
+</script><link rel="stylesheet" href="/blog/_astro/_..B1rIEcWq.css"><link rel="stylesheet" href="/blog/_astro/Layout.D4nZYA_9.css"><link rel="stylesheet" href="/blog/_astro/PostCover.CyrP00B8.css"><style>[data-astro-transition-scope="astro-hzs6u777-1"] { view-transition-name: title-2026-11-13-how-we-build-the-sarj-mobile-sdk; }@layer astro { ::view-transition-old(title-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-hzs6u777-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-hzs6u777-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-hzs6u777-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-hzs6u777-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-hzs6u777-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-hzs6u777-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-hzs6u777-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-hzs6u777-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-jq7fwr54-2"] { view-transition-name: cover-2026-11-13-how-we-build-the-sarj-mobile-sdk; }@layer astro { ::view-transition-old(cover-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cover-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cover-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cover-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-typyj2n2-3"] { view-transition-name: astro-typyj2n2-3; }@layer astro { ::view-transition-old(astro-typyj2n2-3) { animation: none; opacity: 0; mix-blend-mode: normal; }::view-transition-new(astro-typyj2n2-3) { animation: none; mix-blend-mode: normal; }::view-transition-group(astro-typyj2n2-3) { animation: none } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-typyj2n2-3"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-typyj2n2-3"] { animation: none; mix-blend-mode: normal; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-typyj2n2-3"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-typyj2n2-3"] { animation: none; mix-blend-mode: normal; }</style></head> <body data-surface="blog" data-page="post"> <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-[var(--ink-strong)] focus:px-4 focus:py-2 focus:text-[var(--page)]">Skip to content</a> <header data-astro-transition-scope="astro-typyj2n2-3" class="site-header"> <div class="site-header__inner"> <a class="site-brand" href="/blog/" aria-label="Sarj AI Blog home"> <img class="site-brand__logo" src="/blog/logo.svg" alt="" width="50" height="28" decoding="async"> </a> <div class="site-header__actions"> <a class="icon-button" href="/blog/rss.xml" aria-label="Subscribe via RSS" title="Subscribe via RSS"> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="5" cy="19" r="1" fill="currentColor"></circle><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path></svg> </a> <button class="icon-button" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" hidden> <svg class="theme-icon--light" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg> <svg class="theme-icon--dark" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg> </button> <a class="button button--ink site-header__cta" href="https://sarj.ai/book-a-demo">Talk to a Human</a> </div> </div> <div class="read-progress" aria-hidden="true"></div> </header> <main id="main-content" tabindex="-1" class="flex-1"> <article> <header class="band"> <div class="frame frame--padded"> <div class="post-head"> <a class="back-link animate" href="/blog/"> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg>
+All articles
+</a> <div class="meta animate"> <time datetime="2026-11-13T00:00:00.000Z"> Nov 13, 2026 </time> <span>2 min read</span>  </div> <h1 data-astro-transition-scope="astro-hzs6u777-1" class="display display--lg animate">How we build the Sarj mobile SDK</h1> <p class="lead max-w-[42rem] animate">How we build mobile SDKs that drop into our clients&#39; apps, and what we&#39;ve learned along the way.</p> <div class="byline animate"> <div class="byline__author"> <span class="byline__avatar" style="--avatar-from: #4b4e8c; --avatar-to: #4f3f48;" aria-hidden="true">SS</span> <p class="byline__name"><span>Written by</span><span>Shahbaz Sajjad</span></p> </div> <div class="share-control"> <a class="button button--ghost" href="/blog/2026-11-13-how-we-build-the-sarj-mobile-sdk/" data-share-fallback>Permalink</a> <button class="button button--ghost" type="button" data-share-button hidden>Copy link</button> <span class="share-status" role="status" data-share-status></span> </div><script type="module">for(let e of document.querySelectorAll(`[data-share-button]`)){let t=e.closest(`.share-control`),n=t?.querySelector(`[data-share-fallback]`),r=t?.querySelector(`[data-share-status]`);if(!navigator.clipboard?.writeText||!n||!r)continue;n.hidden=!0,e.hidden=!1;let i=0;e.addEventListener(`click`,async()=>{clearTimeout(i),r.textContent=``;try{let e=document.querySelector(`link[rel="canonical"]`);await navigator.clipboard.writeText(e?.href??location.href.split(`#`)[0]??location.href),r.textContent=`Link copied`}catch{r.textContent=`Couldn’t copy. Copy the address from your browser.`}i=window.setTimeout(()=>{r.textContent=``},4e3)})}</script> </div> </div> </div> </header> <div class="band"> <div class="frame"> <div data-astro-transition-scope="astro-jq7fwr54-2" class="post-cover post-hero-cover" style="--cover-tint: linear-gradient(#4b4e8c, #4f3f48)" aria-hidden="true">  <img src="/blog/_astro/backdrop.Dx-rbpjn_2opN5Q.webp" srcset="/blog/_astro/backdrop.Dx-rbpjn_ZeSkcS.webp 480w, /blog/_astro/backdrop.Dx-rbpjn_ZkRBac.webp 800w, /blog/_astro/backdrop.Dx-rbpjn_2dQqSF.webp 1200w, /blog/_astro/backdrop.Dx-rbpjn_2opN5Q.webp 1600w" alt sizes="(min-width: 80rem) 80rem, 100vw" loading="eager" fetchpriority="high" decoding="async" width="1600" height="1000" class="post-cover__backdrop"> <div class="post-cover__scene"><div class="cv-stage" data-astro-cid-glm7vv5d> <div class="cv-abs cv-phone cv-shadow" style="left: 7.5em; top: 1.6em; width: 15.4em; height: 28.8em" data-astro-cid-glm7vv5d> <div class="cv-phone__screen" data-astro-cid-glm7vv5d> <div class="cv-phone__notch" data-astro-cid-glm7vv5d></div> <div class="cv-phone__who" data-astro-cid-glm7vv5d> <span class="cv-orb" style="--orb: 2.2em"></span> <span class="cv-name" data-astro-cid-glm7vv5d>Sarj AI</span> </div> <div class="cv-phone__modes" data-astro-cid-glm7vv5d> <span class="cv-phone__mode cv-phone__mode--active" data-astro-cid-glm7vv5d>Chat</span> <span class="cv-phone__mode" data-astro-cid-glm7vv5d>Voice</span> </div> <div class="cv-phone__transcript" data-astro-cid-glm7vv5d> <span class="cv-phone__line" style="width: 72%" data-astro-cid-glm7vv5d></span><span class="cv-phone__line cv-phone__line--user" style="width: 54%" data-astro-cid-glm7vv5d></span><span class="cv-phone__line" style="width: 64%" data-astro-cid-glm7vv5d></span> </div> <div class="cv-phone__composer" data-astro-cid-glm7vv5d> <span data-astro-cid-glm7vv5d>Type or just talk</span> <span class="cv-wave"><span style="height: 0.3em"></span><span style="height: 0.9em"></span><span style="height: 1.4em"></span><span style="height: 0.9em"></span><span style="height: 0.3em"></span></span> </div> </div> </div> <div class="cv-abs cv-card cv-shadow" style="left: 26.4em; top: 8.6em; width: 20.6em" data-astro-cid-glm7vv5d> <div class="cv-card__inner" data-astro-cid-glm7vv5d> <div class="cv-card__title" data-astro-cid-glm7vv5d>One setup call</div> <div class="cv-row" data-astro-cid-glm7vv5d> <span class="cv-row__label" data-astro-cid-glm7vv5d>UI</span> <span class="cv-row__value" data-astro-cid-glm7vv5d>Chat · Voice</span> </div><div class="cv-row" data-astro-cid-glm7vv5d> <span class="cv-row__label" data-astro-cid-glm7vv5d>Core</span> <span class="cv-row__value" data-astro-cid-glm7vv5d>Conversation · Voice calls</span> </div> <div class="cv-row" data-astro-cid-glm7vv5d> <span class="cv-row__label" data-astro-cid-glm7vv5d>One package per platform</span> </div> <div class="cv-platforms" data-astro-cid-glm7vv5d><span class="cv-tag" data-astro-cid-glm7vv5d>iOS</span><span class="cv-tag" data-astro-cid-glm7vv5d>Android</span></div> </div> </div> </div></div> </div> </div> </div> <div class="band"> <div class="frame post-layout post-layout--with-toc"> <aside class="post-layout__toc"> <nav class="post-toc hidden lg:flex lg:flex-col" aria-labelledby="post-toc-label" data-post-toc> <p id="post-toc-label" class="post-toc__label eyebrow">On this page</p> <div class="post-toc__scroll" data-post-toc-scroll> <ul class="post-toc__list"><li> <a class="post-toc__link" href="#why-we-have-an-sdk" style="--post-toc-depth: 0;"> Why we have an SDK </a>  </li><li> <a class="post-toc__link" href="#two-layers-one-package" style="--post-toc-depth: 0;"> Two layers, one package </a>  </li><li> <a class="post-toc__link" href="#every-customer-gets-their-own-look" style="--post-toc-depth: 0;"> Every customer gets their own look </a>  </li><li> <a class="post-toc__link" href="#chat-and-voice-in-one-place" style="--post-toc-depth: 0;"> Chat and voice in one place </a>  </li><li> <a class="post-toc__link" href="#living-in-someone-elses-app" style="--post-toc-depth: 0;"> Living in someone else’s app </a>  </li><li> <a class="post-toc__link" href="#how-we-test" style="--post-toc-depth: 0;"> How we test </a>  </li></ul> </div> <a class="post-toc__top" href="#main-content">Back to top <span aria-hidden="true">↑</span></a> </nav> <details class="post-toc-mobile lg:hidden" data-post-toc> <summary class="post-toc-mobile__summary">
+On this page
+<span class="post-toc-mobile__count">6 sections</span> </summary> <nav class="post-toc-mobile__body" aria-label="On this page"> <ul class="post-toc__list"><li> <a class="post-toc__link" href="#why-we-have-an-sdk" style="--post-toc-depth: 0;"> Why we have an SDK </a>  </li><li> <a class="post-toc__link" href="#two-layers-one-package" style="--post-toc-depth: 0;"> Two layers, one package </a>  </li><li> <a class="post-toc__link" href="#every-customer-gets-their-own-look" style="--post-toc-depth: 0;"> Every customer gets their own look </a>  </li><li> <a class="post-toc__link" href="#chat-and-voice-in-one-place" style="--post-toc-depth: 0;"> Chat and voice in one place </a>  </li><li> <a class="post-toc__link" href="#living-in-someone-elses-app" style="--post-toc-depth: 0;"> Living in someone else’s app </a>  </li><li> <a class="post-toc__link" href="#how-we-test" style="--post-toc-depth: 0;"> How we test </a>  </li></ul> </nav> </details> <script type="module">function e(){let e=new Map;for(let t of document.querySelectorAll(`[data-post-toc] .post-toc__link`)){let n=decodeURIComponent(t.hash.slice(1));e.set(n,[...e.get(n)??[],t])}let t=[...e.keys()].map(e=>document.getElementById(e)).filter(e=>e!==null),n=t[0];if(!n)return;let r=document.querySelector(`[data-post-toc-scroll]`),i=window.matchMedia(`(prefers-reduced-motion: reduce)`),a=new AbortController,o,s=0,c=()=>{let e=document.documentElement;if(window.innerHeight+window.scrollY>=e.scrollHeight-2)return t.at(-1)?.id;let r=(Number.parseFloat(getComputedStyle(e).scrollPaddingTop)||0)+(Number.parseFloat(getComputedStyle(n).scrollMarginTop)||0),i=Math.max(r,window.innerHeight*.25)+1;return t.findLast(e=>e.getBoundingClientRect().top<=i)?.id},l=e=>{if(!r?.contains(e)||r.scrollHeight<=r.clientHeight)return;let t=r.getBoundingClientRect(),n=e.getBoundingClientRect();n.top>=t.top+24&&n.bottom<=t.bottom-24||r.scrollBy({top:n.top-t.top-t.height/3,behavior:i.matches?`auto`:`smooth`})},u=()=>{s=0;let t=c();if(t!==o){if(o)for(let t of e.get(o)??[])t.removeAttribute(`aria-current`);if(o=t,t)for(let n of e.get(t)??[])n.setAttribute(`aria-current`,`location`),l(n)}},d=()=>{s===0&&(s=requestAnimationFrame(u))};window.addEventListener(`scroll`,d,{passive:!0,signal:a.signal}),window.addEventListener(`resize`,d,{passive:!0,signal:a.signal}),document.addEventListener(`astro:before-swap`,()=>{a.abort(),cancelAnimationFrame(s)},{once:!0}),u()}e();</script></aside> <div class="post-layout__body"> <div class="article-prose"> <p>Our assistant lives inside our customers’ apps. Here’s how we built one SDK for iOS and Android that fits into each of them.</p>
+<h2 id="why-we-have-an-sdk">Why we have an SDK</h2>
+<p>Sarj builds voice AI, and most of our customers already have a mobile app. The Sarj SDK brings our assistant into that app. With one setup call, users get a chat screen and a voice screen where they can type or just talk.</p>
+<p>The hard part is that our code runs in apps we didn’t write, on release schedules we don’t control. Most of the decisions below come from that.</p>
+<h2 id="two-layers-one-package">Two layers, one package</h2>
+<p>We split the SDK into two parts.</p>
+<p><strong>Core</strong> does the work. It holds the conversation, runs voice calls, picks up live updates from the assistant and talks to our platform. It has no screens at all.</p>
+<p><strong>UI</strong> is the screens. It sits on top of Core and only asks it for things. Core doesn’t know the UI exists.</p>
+<p><img src="/blog/blog-images/sdk-architecture.png" alt=""></p>
+<p>Keeping them apart lets us build and test each one on its own. When we ship, they go out together as one package per platform, so a customer adds one dependency and one setup call.</p>
+<p>iOS and Android have the same pieces with the same names, which makes it easy to keep the two in step.</p>
+<h2 id="every-customer-gets-their-own-look">Every customer gets their own look</h2>
+<p>A customer’s users shouldn’t feel like they’ve left the app, so colours, fonts, wording and artwork all come from the customer. That look goes into the build itself. We take the shared code, add it, and build a package just for that customer.</p>
+<p><img src="/blog/blog-images/sdk-builds.png" alt=""></p>
+<p>The SDK comes with its own default screens and cards. A customer can replace the ones they want to draw differently and keep the rest. Anything new we add reaches every customer on their next update.</p>
+<h2 id="chat-and-voice-in-one-place">Chat and voice in one place</h2>
+<p><img src="/blog/blog-images/voice-call.jpg" alt=""></p>
+<p>A user can type or talk, and both are the same conversation. Anything the assistant shows during a call is still there in chat.</p>
+<p>Voice needs the most care, since the SDK handles the microphone, Bluetooth headsets and incoming phone calls. We keep the audio code separate, so the rest of a call can be tested without a microphone.</p>
+<h2 id="living-in-someone-elses-app">Living in someone else’s app</h2>
+<p>We build with the customer’s compiler and library versions, so adding our SDK never forces an upgrade on them. The SDK writes no logs of its own, because conversations can include personal details. Release builds are obfuscated, and only the public API keeps readable names.</p>
+<h2 id="how-we-test">How we test</h2>
+<p>Core has unit tests that run against fakes, with no device or backend needed. UI tests render the screens and check that each customer’s colors, fonts, artwork and cards come through. Another test fails if Core ever starts depending on the UI.</p>
+<p>End-to-end tests then run a sample app on a simulator from start to finish and save a screenshot at every step, so we can look at each screen ourselves.</p>
+<p>If this sounds like work you’d enjoy, get in touch with the Sarj engineering team.</p>
+   </div> </div> </div> </div> </article> <div class="band"> <div class="frame"><nav class="post-nav" aria-label="More articles"> <a href="/blog/sarj-speech-models/" class="post-nav__link post-nav__link--previous" rel="prev"> <span class="post-nav__label eyebrow">Newer</span> <p class="post-nav__title">SARJ Speech Models: Built for Voice Agents</p> <span class="arrow-link"> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg>
+Read newer
+</span> </a> <a href="/blog/2026-11-12-engineering-at-sarj/" class="post-nav__link post-nav__link--next" rel="next"> <span class="post-nav__label eyebrow">Older</span> <p class="post-nav__title">A Day in the Life of an Engineer at Sarj</p> <span class="arrow-link">
+Read older
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg> </span> </a> </nav></div> </div></main> <footer class="site-footer"> <div class="band"> <div class="frame frame--padded site-footer__grid"> <div> <img class="site-brand__logo" src="/blog/logo.svg" alt="Sarj AI" width="50" height="28" decoding="async"> </div> <div class="site-footer__columns"> <div> <p class="eyebrow">Blog</p> <ul> <li><a href="/blog/rss.xml">RSS feed</a></li> <li><a href="/blog/admin/">Editor sign-in</a></li> </ul> </div> <div> <p class="eyebrow">Sarj</p> <ul> <li><a href="https://sarj.ai/book-a-demo">Book a demo</a></li> <li><a href="https://github.com/sarj-ai" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/company/sarj-ai" target="_blank" rel="noopener noreferrer">LinkedIn</a></li> </ul> </div> </div> </div> </div> <div class="band"> <div class="frame frame--padded site-footer__base"> <p class="meta">© 2026 Sarj AI</p> <a class="meta back-to-top" href="#main-content">Back to top ↑</a> </div> </div> <div class="site-footer__horizon" aria-hidden="true"></div> </footer> <script>
+  (() => {
+    window.__sarjThemeLifecycleController?.abort();
+    window.__sarjLayoutController?.abort();
+    const lifecycle = new AbortController();
+    window.__sarjThemeLifecycleController = lifecycle;
+
+    function init() {
+      window.__sarjLayoutController?.abort();
+      const controller = new AbortController();
+      window.__sarjLayoutController = controller;
+      preloadTheme();
+      for (const [index, element] of document.querySelectorAll(".animate").entries()) {
+        element.style.setProperty("--stagger", index);
+      }
+      const toggle = document.getElementById("theme-toggle");
+      if (toggle) {
+        toggle.hidden = false;
+        toggle.onclick = null;
+        toggle.addEventListener("click", () => {
+          const dark = !document.documentElement.classList.contains("dark");
+          const selected = dark ? "dark" : "light";
+          window.__sarjThemePreference = selected;
+          try {
+            window.localStorage.setItem("theme", selected);
+          } catch {
+            // The current tab still remembers the choice when browser storage is unavailable.
+          }
+          toggleTheme(dark);
+        }, { signal: controller.signal });
+      }
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+        if (readThemePreference() === "system") toggleTheme(event.matches);
+      }, { signal: controller.signal });
+      window.addEventListener("storage", (event) => {
+        if (event.key !== "theme" && event.key !== null) return;
+        window.__sarjThemePreference = event.newValue === "dark" || event.newValue === "light" ? event.newValue : "system";
+        preloadTheme();
+      }, { signal: controller.signal });
+    }
+
+    document.addEventListener("astro:before-swap", () => {
+      window.__sarjLayoutController?.abort();
+    }, { signal: lifecycle.signal });
+    document.addEventListener("astro:after-swap", init, { signal: lifecycle.signal });
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init, { once: true, signal: lifecycle.signal });
+    } else {
+      init();
+    }
+  })();
+</script> </body> </html>

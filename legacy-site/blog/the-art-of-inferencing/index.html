@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <meta name="color-scheme" content="light dark"> <meta name="theme-color" content="#111014"> <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"> <meta name="theme-color" content="#111014" media="(prefers-color-scheme: dark)"> <meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://sarj.ai/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"><link rel="icon" type="image/x-icon" href="/blog/favicon.ico?v=sarj-ai-20260810" sizes="any"> <link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16.png?v=sarj-ai-20260810"> <link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32.png?v=sarj-ai-20260810"> <link rel="icon" type="image/png" sizes="48x48" href="/blog/favicon-48.png?v=sarj-ai-20260810"> <link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png?v=sarj-ai-20260810"> <link rel="manifest" href="/blog/site.webmanifest?v=sarj-ai-20260810"> <style>@font-face{font-family:Geist-5bca48a19b03ffee;src:url("/blog/_astro/fonts/3ef2e4bee4a65258.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:"Geist-5bca48a19b03ffee fallback: Arial";src:local("Arial");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:104.7553%;ascent-override:95.9379%;descent-override:28.1609%;line-gap-override:0%;}:root{--font-geist:Geist-5bca48a19b03ffee,"Geist-5bca48a19b03ffee fallback: Arial",ui-sans-serif,system-ui,sans-serif;}</style> <style>@font-face{font-family:Newsreader-1529d79b3dec4d7e;src:url("/blog/_astro/fonts/6e9eb6a43d052e14.woff2") format("woff2");font-display:swap;font-weight:200 800;font-style:normal;}@font-face{font-family:Newsreader-1529d79b3dec4d7e;src:url("/blog/_astro/fonts/41451b6ab632259b.woff2") format("woff2");font-display:swap;font-weight:200 800;font-style:italic;}@font-face{font-family:"Newsreader-1529d79b3dec4d7e fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:200 800;font-style:normal;size-adjust:100.6769%;ascent-override:73.0058%;descent-override:26.3218%;line-gap-override:0%;}@font-face{font-family:"Newsreader-1529d79b3dec4d7e fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:200 800;font-style:italic;size-adjust:100.6769%;ascent-override:73.0058%;descent-override:26.3218%;line-gap-override:0%;}:root{--font-newsreader:Newsreader-1529d79b3dec4d7e,"Newsreader-1529d79b3dec4d7e fallback: Times New Roman",Georgia,serif;}</style> <style>@font-face{font-family:"Geist Mono-ad2f17361333e7ca";src:url("/blog/_astro/fonts/92ebe19a309fef75.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:"Geist Mono-ad2f17361333e7ca fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:99.9837%;ascent-override:100.5164%;descent-override:29.5048%;}:root{--font-geist-mono:"Geist Mono-ad2f17361333e7ca","Geist Mono-ad2f17361333e7ca fallback: Courier New",ui-monospace,monospace;}</style>  <link rel="canonical" href="https://sarj.ai/blog/the-art-of-inferencing/"> <title>The Art of Inferencing | Sarj AI Blog</title> <meta name="title" content="The Art of Inferencing | Sarj AI Blog"> <meta name="description" content="Six controlled experiments, one 13 MB culprit, and the serving stack behind Sarj's Urdu voice. How we run a 4-billion-parameter speech model with a 4-bit backbone in a live product."> <meta name="robots" content="index, follow, max-image-preview:large"> <meta name="author" content="Asad Soomro"> <meta property="og:type" content="article"><meta property="og:url" content="https://sarj.ai/blog/the-art-of-inferencing/"><meta property="og:title" content="The Art of Inferencing"><meta property="og:description" content="Six controlled experiments, one 13 MB culprit, and the serving stack behind Sarj's Urdu voice. How we run a 4-billion-parameter speech model with a 4-bit backbone in a live product."><meta property="og:image" content="https://sarj.ai/blog/og/the-art-of-inferencing.png"><meta property="og:site_name" content="Sarj AI Blog"><meta property="og:locale" content="en_US"> <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="The Art of Inferencing"> <meta property="article:published_time" content="2026-11-28T00:00:00.000Z">  <meta property="article:author" content="Asad Soomro"> <meta name="twitter:card" content="summary_large_image"><meta name="twitter:url" content="https://sarj.ai/blog/the-art-of-inferencing/"><meta name="twitter:title" content="The Art of Inferencing"><meta name="twitter:description" content="Six controlled experiments, one 13 MB culprit, and the serving stack behind Sarj's Urdu voice. How we run a 4-billion-parameter speech model with a 4-bit backbone in a live product."><meta name="twitter:image" content="https://sarj.ai/blog/og/the-art-of-inferencing.png"> <link rel="alternate" type="application/rss+xml" title="Sarj AI Blog" href="/blog/rss.xml"> <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://sarj.ai/blog/the-art-of-inferencing/#article","headline":"The Art of Inferencing","description":"Six controlled experiments, one 13 MB culprit, and the serving stack behind Sarj's Urdu voice. How we run a 4-billion-parameter speech model with a 4-bit backbone in a live product.","datePublished":"2026-11-28T00:00:00.000Z","dateModified":"2026-11-28T00:00:00.000Z","inLanguage":"en","image":{"@type":"ImageObject","url":"https://sarj.ai/blog/og/the-art-of-inferencing.png","width":1200,"height":630},"author":{"@type":"Person","name":"Asad Soomro"},"publisher":{"@type":"Organization","name":"Sarj AI","url":"https://sarj.ai"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://sarj.ai/blog/the-art-of-inferencing/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Articles","item":"https://sarj.ai/blog/"},{"@type":"ListItem","position":2,"name":"The Art of Inferencing"}]}</script>  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;61184be2af4740fc9eed922e5f9d5067&quot;}"></script> <script>
+  function toggleTheme(dark) {
+    const root = document.documentElement;
+    if (root.classList.contains("dark") !== dark) {
+      const css = document.createElement("style");
+      css.appendChild(document.createTextNode("* { transition: none !important; }"));
+      document.head.appendChild(css);
+      root.classList.toggle("dark", dark);
+      void window.getComputedStyle(css).opacity;
+      document.head.removeChild(css);
+    }
+    const button = document.getElementById("theme-toggle");
+    if (button) {
+      button.setAttribute("aria-pressed", dark ? "true" : "false");
+      button.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+  }
+
+  function readThemePreference() {
+    const cached = window.__sarjThemePreference;
+    if (cached === "dark" || cached === "light" || cached === "system") return cached;
+    let selected;
+    try {
+      selected = window.localStorage.getItem("theme");
+    } catch {
+      selected = "system";
+    }
+    window.__sarjThemePreference = selected === "dark" || selected === "light" ? selected : "system";
+    return window.__sarjThemePreference;
+  }
+
+  function preloadTheme() {
+    const selected = readThemePreference();
+    toggleTheme(selected === "dark" || (selected === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches));
+  }
+  preloadTheme();
+</script><link rel="stylesheet" href="/blog/_astro/_..B1rIEcWq.css"><link rel="stylesheet" href="/blog/_astro/Layout.D4nZYA_9.css"><link rel="stylesheet" href="/blog/_astro/PostCover.CyrP00B8.css"><style>[data-astro-transition-scope="astro-hzs6u777-1"] { view-transition-name: title-the-art-of-inferencing; }@layer astro { ::view-transition-old(title-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-hzs6u777-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-hzs6u777-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-hzs6u777-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-hzs6u777-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-hzs6u777-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-hzs6u777-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-hzs6u777-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-hzs6u777-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-jq7fwr54-2"] { view-transition-name: cover-the-art-of-inferencing; }@layer astro { ::view-transition-old(cover-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cover-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cover-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cover-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-typyj2n2-3"] { view-transition-name: astro-typyj2n2-3; }@layer astro { ::view-transition-old(astro-typyj2n2-3) { animation: none; opacity: 0; mix-blend-mode: normal; }::view-transition-new(astro-typyj2n2-3) { animation: none; mix-blend-mode: normal; }::view-transition-group(astro-typyj2n2-3) { animation: none } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-typyj2n2-3"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-typyj2n2-3"] { animation: none; mix-blend-mode: normal; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-typyj2n2-3"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-typyj2n2-3"] { animation: none; mix-blend-mode: normal; }</style></head> <body data-surface="blog" data-page="post"> <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-[var(--ink-strong)] focus:px-4 focus:py-2 focus:text-[var(--page)]">Skip to content</a> <header data-astro-transition-scope="astro-typyj2n2-3" class="site-header"> <div class="site-header__inner"> <a class="site-brand" href="/blog/" aria-label="Sarj AI Blog home"> <img class="site-brand__logo" src="/blog/logo.svg" alt="" width="50" height="28" decoding="async"> </a> <div class="site-header__actions"> <a class="icon-button" href="/blog/rss.xml" aria-label="Subscribe via RSS" title="Subscribe via RSS"> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="5" cy="19" r="1" fill="currentColor"></circle><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path></svg> </a> <button class="icon-button" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" hidden> <svg class="theme-icon--light" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg> <svg class="theme-icon--dark" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg> </button> <a class="button button--ink site-header__cta" href="https://sarj.ai/book-a-demo">Talk to a Human</a> </div> </div> <div class="read-progress" aria-hidden="true"></div> </header> <main id="main-content" tabindex="-1" class="flex-1"> <article> <header class="band"> <div class="frame frame--padded"> <div class="post-head"> <a class="back-link animate" href="/blog/"> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg>
+All articles
+</a> <div class="meta animate"> <time datetime="2026-11-28T00:00:00.000Z"> Nov 28, 2026 </time> <span>21 min read</span>  </div> <h1 data-astro-transition-scope="astro-hzs6u777-1" class="display display--lg animate">The Art of Inferencing</h1> <p class="lead max-w-[42rem] animate">Six controlled experiments, one 13 MB culprit, and the serving stack behind Sarj&#39;s Urdu voice. How we run a 4-billion-parameter speech model with a 4-bit backbone in a live product.</p> <div class="byline animate"> <div class="byline__author"> <span class="byline__avatar" style="--avatar-from: #8fb4e6; --avatar-to: #8f9fd0;" aria-hidden="true">AS</span> <p class="byline__name"><span>Written by</span><span>Asad Soomro</span></p> </div> <div class="share-control"> <a class="button button--ghost" href="/blog/the-art-of-inferencing/" data-share-fallback>Permalink</a> <button class="button button--ghost" type="button" data-share-button hidden>Copy link</button> <span class="share-status" role="status" data-share-status></span> </div><script type="module">for(let e of document.querySelectorAll(`[data-share-button]`)){let t=e.closest(`.share-control`),n=t?.querySelector(`[data-share-fallback]`),r=t?.querySelector(`[data-share-status]`);if(!navigator.clipboard?.writeText||!n||!r)continue;n.hidden=!0,e.hidden=!1;let i=0;e.addEventListener(`click`,async()=>{clearTimeout(i),r.textContent=``;try{let e=document.querySelector(`link[rel="canonical"]`);await navigator.clipboard.writeText(e?.href??location.href.split(`#`)[0]??location.href),r.textContent=`Link copied`}catch{r.textContent=`Couldn’t copy. Copy the address from your browser.`}i=window.setTimeout(()=>{r.textContent=``},4e3)})}</script> </div> </div> </div> </header> <div class="band"> <div class="frame"> <div data-astro-transition-scope="astro-jq7fwr54-2" class="post-cover post-hero-cover" style="--cover-tint: linear-gradient(#8fb4e6, #8f9fd0)" aria-hidden="true">  <img src="/blog/_astro/backdrop.DgNQI9P8_Z18NOTv.webp" srcset="/blog/_astro/backdrop.DgNQI9P8_Z10Soz5.webp 480w, /blog/_astro/backdrop.DgNQI9P8_Z16RFwo.webp 800w, /blog/_astro/backdrop.DgNQI9P8_Z1jnc6G.webp 1200w, /blog/_astro/backdrop.DgNQI9P8_Z18NOTv.webp 1600w" alt sizes="(min-width: 80rem) 80rem, 100vw" loading="eager" fetchpriority="high" decoding="async" width="1600" height="1000" class="post-cover__backdrop"> <div class="post-cover__scene"><div class="cv-stage" data-astro-cid-34jiamnc> <div class="cv-pill cv-shadow cv-abs" style="left: 9em; right: 9em; top: 13.5em"> <div class="cv-pill__who"> <span class="cv-orb"></span> <div> <div class="cv-name">Sarj Blog</div> <div class="cv-meta">The Art of Inferencing</div> </div> </div> <span class="cv-wave"><span style="height: 0.3em"></span><span style="height: 0.9em"></span><span style="height: 1.4em"></span><span style="height: 0.9em"></span><span style="height: 0.3em"></span></span> </div> </div></div> </div> </div> </div> <div class="band"> <div class="frame post-layout post-layout--with-toc"> <aside class="post-layout__toc"> <nav class="post-toc hidden lg:flex lg:flex-col" aria-labelledby="post-toc-label" data-post-toc> <p id="post-toc-label" class="post-toc__label eyebrow">On this page</p> <div class="post-toc__scroll" data-post-toc-scroll> <ul class="post-toc__list"><li> <a class="post-toc__link" href="#results-first" style="--post-toc-depth: 0;"> Results first </a>  </li><li> <a class="post-toc__link" href="#a-4-billion-parameter-model-that-has-to-talk" style="--post-toc-depth: 0;"> A 4-billion-parameter model that has to talk </a> <ul class="post-toc__list"> <li> <a class="post-toc__link post-toc__link--nested" href="#what-it-takes-to-say-one-second" style="--post-toc-depth: 1;"> What it takes to say one second </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#five-demands-at-once" style="--post-toc-depth: 1;"> Five demands at once </a>  </li> </ul> </li><li> <a class="post-toc__link" href="#hunting-the-loop-six-experiments-one-13-mb-culprit" style="--post-toc-depth: 0;"> Hunting the loop: six experiments, one 13 MB culprit </a> <ul class="post-toc__list"> <li> <a class="post-toc__link post-toc__link--nested" href="#the-test-bench-ten-sentences-fixed-seeds-one-reference" style="--post-toc-depth: 1;"> The test bench: ten sentences, fixed seeds, one reference </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#experiment-1-fast-and-broken" style="--post-toc-depth: 1;"> Experiment 1: fast, and broken </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#experiment-2-can-we-sample-our-way-out" style="--post-toc-depth: 1;"> Experiment 2: can we sample our way out? </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#experiment-3-is-it-us-or-the-model" style="--post-toc-depth: 1;"> Experiment 3: is it us, or the model? </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#experiment-4-swap-one-file-lose-the-loops" style="--post-toc-depth: 1;"> Experiment 4: swap one file, lose the loops </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#experiment-5-real-world-settings" style="--post-toc-depth: 1;"> Experiment 5: real-world settings </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#experiment-6-finding-its-voice" style="--post-toc-depth: 1;"> Experiment 6: finding its voice </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#what-we-ship-a-4-bit-brain-with-a-16-bit-voice" style="--post-toc-depth: 1;"> What we ship: a 4-bit brain with a 16-bit voice </a>  </li> </ul> </li><li> <a class="post-toc__link" href="#sixty-three-ties-chasing-bit-for-bit-parity" style="--post-toc-depth: 0;"> Sixty-three ties: chasing bit-for-bit parity </a>  </li><li> <a class="post-toc__link" href="#where-the-97-hides-making-streaming-seamless" style="--post-toc-depth: 0;"> Where the 97% hides: making streaming seamless </a> <ul class="post-toc__list"> <li> <a class="post-toc__link post-toc__link--nested" href="#finding-the-error" style="--post-toc-depth: 1;"> Finding the error </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#sizing-the-fix" style="--post-toc-depth: 1;"> Sizing the fix </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#thresholds-from-data-not-guesses" style="--post-toc-depth: 1;"> Thresholds from data, not guesses </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#the-word-that-went-missing" style="--post-toc-depth: 1;"> The word that went missing </a>  </li> </ul> </li><li> <a class="post-toc__link" href="#a-server-with-exactly-one-job" style="--post-toc-depth: 0;"> A server with exactly one job </a>  </li><li> <a class="post-toc__link" href="#the-300-gbs-speed-limit" style="--post-toc-depth: 0;"> The 300 GB/s speed limit </a> <ul class="post-toc__list"> <li> <a class="post-toc__link post-toc__link--nested" href="#what-the-l4-allows" style="--post-toc-depth: 1;"> What the L4 allows </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#what-an-rtx-pro-6000-would-change" style="--post-toc-depth: 1;"> What an RTX PRO 6000 would change </a>  </li> </ul> </li><li> <a class="post-toc__link" href="#measure-simulate-then-hammer-it" style="--post-toc-depth: 0;"> Measure, simulate, then hammer it </a>  </li><li> <a class="post-toc__link" href="#built-to-run-while-we-sleep" style="--post-toc-depth: 0;"> Built to run while we sleep </a>  </li><li> <a class="post-toc__link" href="#listen-for-yourself" style="--post-toc-depth: 0;"> Listen for yourself </a>  </li><li> <a class="post-toc__link" href="#the-scorecard" style="--post-toc-depth: 0;"> The scorecard </a>  </li><li> <a class="post-toc__link" href="#what-these-numbers-do-not-show" style="--post-toc-depth: 0;"> What these numbers do not show </a>  </li><li> <a class="post-toc__link" href="#what-we-would-do-again" style="--post-toc-depth: 0;"> What we would do again </a>  </li><li> <a class="post-toc__link" href="#next-every-millisecond-counts" style="--post-toc-depth: 0;"> Next: every millisecond counts </a>  </li><li> <a class="post-toc__link" href="#acknowledgments" style="--post-toc-depth: 0;"> Acknowledgments </a>  </li><li> <a class="post-toc__link" href="#references" style="--post-toc-depth: 0;"> References </a>  </li></ul> </div> <a class="post-toc__top" href="#main-content">Back to top <span aria-hidden="true">↑</span></a> </nav> <details class="post-toc-mobile lg:hidden" data-post-toc> <summary class="post-toc-mobile__summary">
+On this page
+<span class="post-toc-mobile__count">16 sections</span> </summary> <nav class="post-toc-mobile__body" aria-label="On this page"> <ul class="post-toc__list"><li> <a class="post-toc__link" href="#results-first" style="--post-toc-depth: 0;"> Results first </a>  </li><li> <a class="post-toc__link" href="#a-4-billion-parameter-model-that-has-to-talk" style="--post-toc-depth: 0;"> A 4-billion-parameter model that has to talk </a> <ul class="post-toc__list"> <li> <a class="post-toc__link post-toc__link--nested" href="#what-it-takes-to-say-one-second" style="--post-toc-depth: 1;"> What it takes to say one second </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#five-demands-at-once" style="--post-toc-depth: 1;"> Five demands at once </a>  </li> </ul> </li><li> <a class="post-toc__link" href="#hunting-the-loop-six-experiments-one-13-mb-culprit" style="--post-toc-depth: 0;"> Hunting the loop: six experiments, one 13 MB culprit </a> <ul class="post-toc__list"> <li> <a class="post-toc__link post-toc__link--nested" href="#the-test-bench-ten-sentences-fixed-seeds-one-reference" style="--post-toc-depth: 1;"> The test bench: ten sentences, fixed seeds, one reference </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#experiment-1-fast-and-broken" style="--post-toc-depth: 1;"> Experiment 1: fast, and broken </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#experiment-2-can-we-sample-our-way-out" style="--post-toc-depth: 1;"> Experiment 2: can we sample our way out? </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#experiment-3-is-it-us-or-the-model" style="--post-toc-depth: 1;"> Experiment 3: is it us, or the model? </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#experiment-4-swap-one-file-lose-the-loops" style="--post-toc-depth: 1;"> Experiment 4: swap one file, lose the loops </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#experiment-5-real-world-settings" style="--post-toc-depth: 1;"> Experiment 5: real-world settings </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#experiment-6-finding-its-voice" style="--post-toc-depth: 1;"> Experiment 6: finding its voice </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#what-we-ship-a-4-bit-brain-with-a-16-bit-voice" style="--post-toc-depth: 1;"> What we ship: a 4-bit brain with a 16-bit voice </a>  </li> </ul> </li><li> <a class="post-toc__link" href="#sixty-three-ties-chasing-bit-for-bit-parity" style="--post-toc-depth: 0;"> Sixty-three ties: chasing bit-for-bit parity </a>  </li><li> <a class="post-toc__link" href="#where-the-97-hides-making-streaming-seamless" style="--post-toc-depth: 0;"> Where the 97% hides: making streaming seamless </a> <ul class="post-toc__list"> <li> <a class="post-toc__link post-toc__link--nested" href="#finding-the-error" style="--post-toc-depth: 1;"> Finding the error </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#sizing-the-fix" style="--post-toc-depth: 1;"> Sizing the fix </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#thresholds-from-data-not-guesses" style="--post-toc-depth: 1;"> Thresholds from data, not guesses </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#the-word-that-went-missing" style="--post-toc-depth: 1;"> The word that went missing </a>  </li> </ul> </li><li> <a class="post-toc__link" href="#a-server-with-exactly-one-job" style="--post-toc-depth: 0;"> A server with exactly one job </a>  </li><li> <a class="post-toc__link" href="#the-300-gbs-speed-limit" style="--post-toc-depth: 0;"> The 300 GB/s speed limit </a> <ul class="post-toc__list"> <li> <a class="post-toc__link post-toc__link--nested" href="#what-the-l4-allows" style="--post-toc-depth: 1;"> What the L4 allows </a>  </li><li> <a class="post-toc__link post-toc__link--nested" href="#what-an-rtx-pro-6000-would-change" style="--post-toc-depth: 1;"> What an RTX PRO 6000 would change </a>  </li> </ul> </li><li> <a class="post-toc__link" href="#measure-simulate-then-hammer-it" style="--post-toc-depth: 0;"> Measure, simulate, then hammer it </a>  </li><li> <a class="post-toc__link" href="#built-to-run-while-we-sleep" style="--post-toc-depth: 0;"> Built to run while we sleep </a>  </li><li> <a class="post-toc__link" href="#listen-for-yourself" style="--post-toc-depth: 0;"> Listen for yourself </a>  </li><li> <a class="post-toc__link" href="#the-scorecard" style="--post-toc-depth: 0;"> The scorecard </a>  </li><li> <a class="post-toc__link" href="#what-these-numbers-do-not-show" style="--post-toc-depth: 0;"> What these numbers do not show </a>  </li><li> <a class="post-toc__link" href="#what-we-would-do-again" style="--post-toc-depth: 0;"> What we would do again </a>  </li><li> <a class="post-toc__link" href="#next-every-millisecond-counts" style="--post-toc-depth: 0;"> Next: every millisecond counts </a>  </li><li> <a class="post-toc__link" href="#acknowledgments" style="--post-toc-depth: 0;"> Acknowledgments </a>  </li><li> <a class="post-toc__link" href="#references" style="--post-toc-depth: 0;"> References </a>  </li></ul> </nav> </details> <script type="module">function e(){let e=new Map;for(let t of document.querySelectorAll(`[data-post-toc] .post-toc__link`)){let n=decodeURIComponent(t.hash.slice(1));e.set(n,[...e.get(n)??[],t])}let t=[...e.keys()].map(e=>document.getElementById(e)).filter(e=>e!==null),n=t[0];if(!n)return;let r=document.querySelector(`[data-post-toc-scroll]`),i=window.matchMedia(`(prefers-reduced-motion: reduce)`),a=new AbortController,o,s=0,c=()=>{let e=document.documentElement;if(window.innerHeight+window.scrollY>=e.scrollHeight-2)return t.at(-1)?.id;let r=(Number.parseFloat(getComputedStyle(e).scrollPaddingTop)||0)+(Number.parseFloat(getComputedStyle(n).scrollMarginTop)||0),i=Math.max(r,window.innerHeight*.25)+1;return t.findLast(e=>e.getBoundingClientRect().top<=i)?.id},l=e=>{if(!r?.contains(e)||r.scrollHeight<=r.clientHeight)return;let t=r.getBoundingClientRect(),n=e.getBoundingClientRect();n.top>=t.top+24&&n.bottom<=t.bottom-24||r.scrollBy({top:n.top-t.top-t.height/3,behavior:i.matches?`auto`:`smooth`})},u=()=>{s=0;let t=c();if(t!==o){if(o)for(let t of e.get(o)??[])t.removeAttribute(`aria-current`);if(o=t,t)for(let n of e.get(t)??[])n.setAttribute(`aria-current`,`location`),l(n)}},d=()=>{s===0&&(s=requestAnimationFrame(u))};window.addEventListener(`scroll`,d,{passive:!0,signal:a.signal}),window.addEventListener(`resize`,d,{passive:!0,signal:a.signal}),document.addEventListener(`astro:before-swap`,()=>{a.abort(),cancelAnimationFrame(s)},{once:!0}),u()}e();</script></aside> <div class="post-layout__body"> <div class="article-prose"> <p>This is the story of a 4-billion-parameter language model that speaks. Since October 2026 it has been the Urdu voice on Sarj’s platform. For a single request on an idle server with one NVIDIA L4, the first sound streams in 0.36 seconds. In a load test that doubled traffic from 60 to 120 requests a minute, a client in another region received the first sound in 0.52 seconds at the median and 0.94 seconds at the 95th percentile, while the service added servers on its own.</p>
+<p>The hard part was not shrinking the model. It was finding out, through controlled experiments, which parts could be compressed and which could not. The main culprit behind broken speech turned out to be one 13 MB file.</p>
+<p>This post is for teams putting a large speech model behind a live product. It covers what we measured, what broke, the ideas that did not survive testing, and the serving stack we built around the answers.</p>
+<p>Every number is our own measurement, and its limits are listed near the end of the post. Three of the faults can be heard, before and after the fix, in <a href="#listen-for-yourself">Listen for yourself</a>.</p>
+<h2 id="results-first">Results first</h2>
+<ul>
+<li><strong>9 of 10 test sentences end naturally in an offline run of the final settings</strong>, up from 4 of 10 in the first compressed build. Through the deployed streaming path, 8 of the same 10 end naturally and the loop guard stops the other 2 at about their natural end. The test set is ten sentences, so these are counts and not rates.</li>
+<li><strong>Seamless streaming:</strong> chunk boundaries went from 7–14 dB to 46–52 dB signal-to-noise against a full decode.</li>
+<li><strong>6× smaller</strong> deployable image: 29.9 GB down to 4.9 GB.</li>
+<li><strong>11× faster</strong> cold start: about 37 minutes down to about 3.3.</li>
+<li><strong>0.36 s</strong> to the first sound for a single request on an idle server, timed on the server, on one NVIDIA L4 with 300 GB/s of memory bandwidth. This is the best case. On the RTX PRO 6000 that already serves our omni TTS, we estimate about 0.13 s; the Urdu model has not run on that card yet.</li>
+<li><strong>2.3× faster than real time:</strong> a second of speech takes under half a second to generate, on the same L4.</li>
+<li><strong>120 requests a minute</strong> through the public endpoint in a 2,730-request load test, while the fleet grew from 4 to 9 servers. Measured at a client in another region, first audio was 0.52 s at the median and 0.94 s at p95, and 98.6% of requests were served on the first attempt.</li>
+</ul>
+<h2 id="a-4-billion-parameter-model-that-has-to-talk">A 4-billion-parameter model that has to talk</h2>
+<h3 id="what-it-takes-to-say-one-second">What it takes to say one second</h3>
+<p>The model reads text and writes speech as tokens, the way a chat model writes words. Each step writes eight tokens, one in each of eight streams the codec calls codebooks. The streams are staggered, each one a step behind the last, so a single 40-millisecond frame of speech takes eight steps to finish.</p>
+<p><img alt="One 40 ms frame of speech is eight tokens, written over eight steps" loading="lazy" decoding="async" width="760" height="400" src="/blog/_astro/f01.DAB-PtTL_ZOH1ID.svg"></p>
+<p><em>Figure 1: One frame of speech is eight tokens. Each step of the model writes one token in every row; the highlighted diagonal is a single frame.</em></p>
+<p>A separate codec turns the finished tokens into a 24 kHz waveform. The model writes 25 frames for every second of audio. To keep up with a live call it must finish a step every 40 milliseconds, and each step is a full pass through all 4 billion parameters.</p>
+<h3 id="five-demands-at-once">Five demands at once</h3>
+<p>For a live voice agent, that model has to meet five demands at once:</p>
+<ol>
+<li><strong>Start fast.</strong> Every few hundred milliseconds before the first sound is silence the caller hears.</li>
+<li><strong>Stay ahead of playback.</strong> Generation must beat real time, or the audio stutters.</li>
+<li><strong>Never glitch.</strong> No loops, no buzzing, no clipped words, one steady voice.</li>
+<li><strong>Serve many calls at once</strong> on the same hardware.</li>
+<li><strong>Scale with demand</strong> without paying for idle capacity.</li>
+</ol>
+<p>Our first version served the full-precision model on a general-purpose serving stack. It became our quality reference, but its image was 29.9 GB and a new server took about 37 minutes to come up. A system that needs 37 minutes to add capacity cannot follow live traffic, so we set out to compress the model without the listener noticing.</p>
+<p><img alt="6 times smaller image, 11 times faster cold start" loading="lazy" decoding="async" width="760" height="216" src="/blog/_astro/f02.iSRg8ZtY_Z3g10I.svg"></p>
+<p><em>Figure 2: Container image size, and the time for a new server to become ready. Cold start is about 37 minutes before and a median of 3.3 after.</em></p>
+<h2 id="hunting-the-loop-six-experiments-one-13-mb-culprit">Hunting the loop: six experiments, one 13 MB culprit</h2>
+<p>We ran six controlled experiments to find out exactly which parts of the model survive 4-bit compression. The main culprit was one 13 MB file. Behind it sat a second problem that only showed once the first was fixed.</p>
+<p>The model ships as five separate graphs: a text embedding, an audio embedding (the bridge that feeds generated audio tokens back into the language model), the language-model decoder, the audio heads (which pick the next audio tokens), and the codec.</p>
+<h3 id="the-test-bench-ten-sentences-fixed-seeds-one-reference">The test bench: ten sentences, fixed seeds, one reference</h3>
+<ul>
+<li><strong>10 Urdu sentences</strong>, from about 3 to 30 seconds of speech, each with a fixed random seed so every run is repeatable.</li>
+<li><strong>A reference:</strong> the full-precision model’s output for the same sentences.</li>
+<li><strong>Four measures per clip:</strong> does it end naturally or get stopped by the loop guard, how long it runs against the reference, how loud it is, and how it sounds to a listener.</li>
+</ul>
+<h3 id="experiment-1-fast-and-broken">Experiment 1: fast, and broken</h3>
+<p>The public 4-bit export was fast, with first audio in 0.32 s. But only 4 of 10 sentences ended naturally. The loop guard stopped the other 6, and 3 of those were cut mid-sentence: one stopped at 3.8 s of an 11.6 s sentence. That sentence is the first clip in <a href="#listen-for-yourself">Listen for yourself</a>.</p>
+<p>The guard is a last resort. It stops a sentence when the first codebook repeats one token for 32 frames, about 1.3 seconds of sound stuck in place.</p>
+<p><img alt="Six of ten sentences hit the loop guard, three of them mid-sentence" loading="lazy" decoding="async" width="760" height="462" src="/blog/_astro/f03.DH2hNT1k_SDVuL.svg"></p>
+<p><em>Figure 3: Length of each test sentence from the first 4-bit build, against the full-precision reference. Each run picks a new speaker, so lengths vary; only an early stop is a fault.</em></p>
+<h3 id="experiment-2-can-we-sample-our-way-out">Experiment 2: can we sample our way out?</h3>
+<p>A cheap fix would have been a setting. On the 6 failing sentences, we tried other seeds, a narrower token pool, and both a higher and a lower temperature.</p>
+<p><img alt="No sampling change saved more than four of the six failing sentences" loading="lazy" decoding="async" width="760" height="312" src="/blog/_astro/f04.DK4IrPjj_ZTXVyc.svg"></p>
+<p><em>Figure 4: The failing sentences that ended naturally under each sampling change.</em></p>
+<p>No setting fixed it, and a lower temperature made it worse. The export’s own published validation pointed the same way: the 4-bit decoder matches full precision at a cosine similarity of 0.998, but the 4-bit audio heads pick the same top token only 87% of the time.</p>
+<h3 id="experiment-3-is-it-us-or-the-model">Experiment 3: is it us, or the model?</h3>
+<p>A loop could come from the model or from our own code. To separate the two, we ran the publisher’s reference script, unmodified, with the 4-bit and the 16-bit exports and the same seeds. The 4-bit export hit the loop guard on 3 of the 6 sentences we ran, one of them mid-sentence. The 16-bit export ended naturally on all 4 we ran.</p>
+<p>So the loops were in the compressed model: the reference script contains none of our serving code. One result did not fit, though. The script finished a sentence that our server had cut, so something in our own path differed too. We come back to that in the parity section.</p>
+<p>These are small samples, enough to find a cause and not enough to estimate a loop rate.</p>
+<h3 id="experiment-4-swap-one-file-lose-the-loops">Experiment 4: swap one file, lose the loops</h3>
+<p>We kept the 4-bit decoder and swapped in only the 16-bit audio heads, a 42 MB file. All 3 sentences that had looped now ended on their own. The loops followed the 13 MB heads, not the 4-billion-parameter backbone.</p>
+<p><img alt="Swapping the 16-bit heads alone ended all three looping sentences" loading="lazy" decoding="async" width="760" height="340" src="/blog/_astro/f05.dsPO1zbl_ZU89z8.svg"></p>
+<p><em>Figure 5: The three looping sentences under four builds. Each cell shows the audio length and how the sentence stopped.</em></p>
+<p>One of the three came out shorter than the reference, a reminder that a clean ending is not proof of a complete sentence. That is why every change also had to pass a human ear.</p>
+<h3 id="experiment-5-real-world-settings">Experiment 5: real-world settings</h3>
+<p>At the sampling we serve (temperature 0.8, top-k 50, top-p 0.8), the hybrid build ended naturally on 8 of 10 sentences, with no mid-sentence cuts. Two problems remained.</p>
+<ul>
+<li><strong>Narrower sampling loops more easily.</strong> With fewer tokens to choose from, the model is more predictable, and a predictable model can lock onto one sound. One sentence ran to 19 s where the reference took 11, and another came out nearly silent.</li>
+<li><strong>The speaker was random.</strong> Each request came out in a different voice, and loudness swung from −13 to −55 dBFS.</li>
+</ul>
+<h3 id="experiment-6-finding-its-voice">Experiment 6: finding its voice</h3>
+<p>We gave the model one fixed reference voice: a short clip and its transcript, which add 392 positions to every prompt. The clip is the full-precision model’s own speech, not a recording of a person.</p>
+<p>Natural endings rose to 9 of 10, both problem sentences from experiment 5 now ended on their own, and loudness held between −21 and −24 dBFS. One long sentence still hit the loop guard.</p>
+<p><img alt="Natural endings rose to 9 of 10 and the loudness range narrowed" loading="lazy" decoding="async" width="760" height="368" src="/blog/_astro/f06.C5vklgTF_DbWcm.svg"></p>
+<p><em>Figure 6: Natural endings and loudness for each build. The first build ran on the server; the other two are offline runs with the same seeds.</em></p>
+<p>The clip is encoded offline, so the audio encoder never ships with the server.</p>
+<h3 id="what-we-ship-a-4-bit-brain-with-a-16-bit-voice">What we ship: a 4-bit brain with a 16-bit voice</h3>
+<p>Natural endings went from 4 of 10, to 8 of 10, to 9 of 10. The build that got there keeps the backbone at 4 bits and spends precision only where the listener hears it:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+<th>Precision served</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Language-model decoder (4B)</td>
+<td>Predicts the speech, step by step</td>
+<td>4-bit</td>
+</tr>
+<tr>
+<td>Audio heads</td>
+<td>Pick each next audio token</td>
+<td>16-bit, swapped in</td>
+</tr>
+<tr>
+<td>Audio embedding (the bridge)</td>
+<td>Feeds each new token back into the decoder</td>
+<td>4-bit weights, 32-bit output</td>
+</tr>
+<tr>
+<td>Text embedding, codec</td>
+<td>Read the text; turn tokens into sound</td>
+<td>As exported</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="4-bit where the compute is, high precision where it is heard" loading="lazy" decoding="async" width="760" height="304" src="/blog/_astro/f07.O1WkTeVe_20SNP.svg"></p>
+<p><em>Figure 7: The build we serve, by the precision of each part.</em></p>
+<p>Each new audio token loops back through the bridge into the 4-bit decoder. Only the heads, which pick what the listener hears, run at 16-bit.</p>
+<p>The deployed build then faced the same ten sentences through the full streaming path. Eight ended naturally, and two hit the guard at about their natural end. A wider check on 30 sentences then found one that lost its last word, which sent us back to the guard itself, as we describe below.</p>
+<h2 id="sixty-three-ties-chasing-bit-for-bit-parity">Sixty-three ties: chasing bit-for-bit parity</h2>
+<p>Before optimising anything, we made our server produce exactly the tokens the reference produces. Every later speed-up could then be checked against known-good output instead of judged by feel.</p>
+<p>At first, the same seed drifted from the reference within 6 to 20 steps. We logged 63 divergence events, and every one was a tie: with 16-bit scores, tokens of equal probability often sit right on the top-p cut-off, and our sort broke ties in a different order.</p>
+<p><img alt="Same scores, different survivor" loading="lazy" decoding="async" width="760" height="318" src="/blog/_astro/f08.CeY4ZrGt_NFrH5.svg"></p>
+<p><em>Figure 8: Why equal scores drifted from the reference. Both sorts see the same probabilities, but keep a different token.</em></p>
+<p>We rewrote the sampler with the reference’s exact operations (descending argsort, normalised inverse CDF). Scores and tokens then matched the reference bit for bit, and our server’s audio matched the approved clips to within 1–2 least-significant bits.</p>
+<h2 id="where-the-97-hides-making-streaming-seamless">Where the 97% hides: making streaming seamless</h2>
+<p>We stream audio in small chunks while the model is still writing. We measured exactly where chunking hurt the sound, then fixed it with settings taken from data.</p>
+<h3 id="finding-the-error">Finding the error</h3>
+<p>We encoded full-precision reference clips into tokens, then decoded them twice: once whole, and once in our streaming chunks. 97% of the error energy sat in the last 4 frames before a seam, and 78% in the very last frame. The codec looks at future tokens as well as past ones, so a chunk decoded without its future smears its last ~40 ms at every seam, a little more than twice a second.</p>
+<p><img alt="97 percent of the error energy sits in the last four frames before a seam" loading="lazy" decoding="async" width="760" height="224" src="/blog/_astro/f09.ClfpR9-r_Z10fQnK.svg"></p>
+<p><em>Figure 9: Where chunked decoding differs from a full decode, by frames before the seam.</em></p>
+<h3 id="sizing-the-fix">Sizing the fix</h3>
+<p>Each chunk now waits for a few future frames before it is decoded, then discards the audio it made for them. A caller hears the first chunk after 18 frames: 10 to play and 8 to look ahead. Each later chunk plays 12 frames and is decoded with 8 frames that were already played and 8 of lookahead, 28 in all.</p>
+<p><img alt="Each chunk is decoded with eight frames of future it never plays" loading="lazy" decoding="async" width="760" height="342" src="/blog/_astro/f10.BR7c5CoH_Z22j4q1.svg"></p>
+<p><em>Figure 10: The first three chunks of a stream. A chunk decodes 18 frames the first time and 28 after that.</em></p>
+<p>Longer chunks alone do not solve it. 25-frame chunks without lookahead scored only 13–20 dB, while an 8-frame lookahead reached 46–52 dB. A chunked decode and a whole decode of the same tokens are side by side in <a href="#listen-for-yourself">Listen for yourself</a>.</p>
+<p><img alt="Eight frames of lookahead raised seam signal-to-noise from 7 to 14 dB to 46 to 52 dB" loading="lazy" decoding="async" width="760" height="300" src="/blog/_astro/f11.DF_7ZvmW_2gmIvB.svg"></p>
+<p><em>Figure 11: Signal-to-noise of the streamed audio against a full decode, for each chunk setup.</em></p>
+<p>The lookahead costs about 0.2 s of first audio, a trade we made on purpose.</p>
+<h3 id="thresholds-from-data-not-guesses">Thresholds from data, not guesses</h3>
+<p>A buzz before a loop stops is as bad as the loop, so we needed a rule for when to stop trusting the audio. In natural speech, the first codebook repeats one token for at most 7 frames at the 99th percentile. Past 7, frames are held instead of streamed, and a real loop is cut with a 20 ms fade, so the listener never hears a buzz or a click.</p>
+<h3 id="the-word-that-went-missing">The word that went missing</h3>
+<p>On the deployed build, one sentence lost its last word in every run we tried. The guard had done its job too well. After the last word, the model can sit on a silence token instead of writing its end-of-speech token. Our guard counted those frames as a loop, and its trim cut into the end of the word.</p>
+<p>We found 29 tokens that decode below −55 dBFS. Natural pauses repeat one of them at most 4 times, so a run of 16 (0.64 s) now ends the sentence, with nothing held back and nothing trimmed. The end of the missing word came back, and trailing silence fell from 2.1 s to 0.6 s. Both versions are in <a href="#listen-for-yourself">Listen for yourself</a>.</p>
+<p><img alt="Silence ends a sentence, and only a real loop is cut" loading="lazy" decoding="async" width="760" height="462" src="/blog/_astro/f12.CxVA0flk_SDVuL.svg"></p>
+<p><em>Figure 12: How the server treats a token that the first codebook repeats.</em></p>
+<p>Every change was checked by ear on fixed prompts and seeds before it shipped.</p>
+<h2 id="a-server-with-exactly-one-job">A server with exactly one job</h2>
+<p>We wrote our own inference server on ONNX Runtime instead of using a general-purpose engine. Serving one model let us remove every step that did not need to happen. It speaks an OpenAI-style speech API and streams 24 kHz audio.</p>
+<ul>
+<li><strong>The model’s working memory stays on the device.</strong> Each request slot’s attention cache is allocated once at startup and updated in place. Memory use is fixed from the first second, and only the next-token scores cross back to the host each step.</li>
+<li><strong>Measured admission.</strong> We cap concurrent streams per server at the highest count that never stalls audio, found by measurement. On one L4 that count is three; a fourth stream stalled playback. A request over the cap waits up to 0.5 s for a slot, then gets a clean “busy, retry” response.</li>
+<li><strong>A warmed codec session per chunk size.</strong> The first codec call dropped from 65 ms to 4 ms, cutting first audio by 56 ms with byte-identical output.</li>
+<li><strong>The voice prompt is computed once.</strong> The 392-position voice prompt is pre-filled into every slot at startup, so a request processes only its own text. Prefill fell from 113 ms to 55 ms, and first audio by 58 ms. We confirmed by ear that this did not change how sentences end before switching it on.</li>
+<li><strong>Together:</strong> first audio for a single request went from 0.473 s to 0.357 s, on one NVIDIA L4.</li>
+<li><strong>A hang-up frees the slot.</strong> When a caller disconnects, generation stops at the next step.</li>
+</ul>
+<p><img alt="Two changes took first audio from 0.473 s to 0.357 s" loading="lazy" decoding="async" width="760" height="218" src="/blog/_astro/f13.L0agITGL_Z1aqUQB.svg"></p>
+<p><em>Figure 13: First audio for a single request on one server with one NVIDIA L4, before and after each change.</em></p>
+<p>We also measured batching several streams through the decoder at once. Each extra stream added about 5.2 ms per step, which left too little extra capacity at this model size to justify the complexity, so we left it out for now.</p>
+<h2 id="the-300-gbs-speed-limit">The 300 GB/s speed limit</h2>
+<h3 id="what-the-l4-allows">What the L4 allows</h3>
+<p>Every serving time in this post was measured on an <a href="https://www.nvidia.com/en-us/data-center/l4/">NVIDIA L4</a>, a 24 GB card with 300 GB/s of memory bandwidth. Bandwidth matters here because every step reads the decoder’s 2.05 GB of weights once. At 300 GB/s that read takes at least 6.8 ms, and our measured decoder step is 10.7 ms. Most of each step is the card reading the model.</p>
+<h3 id="what-an-rtx-pro-6000-would-change">What an RTX PRO 6000 would change</h3>
+<p>Our omni TTS, another speech model we run in production, already runs on an <a href="https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/">RTX PRO 6000</a>: 96 GB and 1,597 GB/s, 5.3 times the L4. Before we moved it, we sent the same 40 prompts to both cards, one at a time. Median first audio, timed on the server, fell from 284 ms to 88.5 ms, 3.2 times faster.</p>
+<p>The Urdu model has not run on that card yet, so we estimated it from the L4’s own step timings, under three assumptions:</p>
+<ul>
+<li><strong>Best case:</strong> all work on the card speeds up by the full 5.3× of bandwidth.</li>
+<li><strong>Expected:</strong> it speeds up by the 3.2× we measured on omni TTS.</li>
+<li><strong>Cautious:</strong> only reading the weights gets faster.</li>
+</ul>
+<p>In all three, the work outside the card, such as sampling, stays as slow as it is today.</p>
+<p><img alt="A faster card would cut first audio from 0.36 s to about 0.13 s" loading="lazy" decoding="async" width="760" height="332" src="/blog/_astro/f14.BdIM86gv_1QFMT.svg"></p>
+<p><em>Figure 14: Time to process a request on the L4 (measured) and on the RTX PRO 6000 (estimated; this model has not run on it yet).</em></p>
+<p>Omni TTS is a different kind of model, so its gain is a guide and not a promise. Before a caller hears Urdu from the faster card, it has to pass the same single-server check and listening test as every other change.</p>
+<h2 id="measure-simulate-then-hammer-it">Measure, simulate, then hammer it</h2>
+<p>The service adds and removes servers on its own, driven by what the model is doing rather than by CPU load.</p>
+<ul>
+<li><strong>Model-aware autoscaling.</strong> Two signals from the model server drive it: requests in flight, and the rate of busy responses.</li>
+<li><strong>We tested our assumptions.</strong> Our first design counted on the load balancer to retry a busy request. The load test showed it never retries this kind of request: 45 busy responses at the client matched exactly 45 at the server. We moved that job into a short wait inside the server and the caller’s own retries.</li>
+<li><strong>We tuned with a simulator.</strong> A discrete-event model of slots, queues, routing and the autoscaler reproduced the first load test: 44 busy responses predicted, 45 observed. We used it to choose the autoscaler settings before running the second test.</li>
+</ul>
+<p>Both tests ran against the public endpoint from a client in another region, with one NVIDIA L4 per server. The first climbed from 10 to 60 requests a minute with the fleet capped at four servers. It sent 716 requests, with a p95 first audio of 1.17 s and 93.7% served on the first attempt. It showed us that capacity has to be there before the ramp, and that our first autoscaler settings would hold too few servers at a steady load.</p>
+<p>Before the second test we shipped both latency changes, retuned the autoscaler, and started from four warm servers. Traffic then doubled from 60 to 120 requests a minute over 2,730 requests.</p>
+<p><img alt="Traffic doubled while servers grew from 4 to 9 and p95 first audio stayed under 1.1 seconds" loading="lazy" decoding="async" width="760" height="452" src="/blog/_astro/f15.CLhXXv4W_Z27mr5f.svg"></p>
+<p><em>Figure 15: The second load test, minute by minute: requests sent, servers ready (one L4 each), and p95 first audio.</em></p>
+<p>The test held a p95 first audio of 0.94 s (0.91 s at the steady 120 requests a minute), and 98.6% of requests were served on the first attempt, with no other errors. A new server was ready in about 3.3 minutes (median).</p>
+<p>This is a modest load. 120 requests a minute is two a second, served at the peak by nine L4s with up to three streams each. The test shows that the service follows a doubling of traffic on its own. It does not show high volume.</p>
+<h2 id="built-to-run-while-we-sleep">Built to run while we sleep</h2>
+<p>The service was built to run unattended from day one.</p>
+<ul>
+<li><strong>Reproducible builds.</strong> Model weights are pinned to an exact upstream revision and verified by checksum before they enter an image. Every image traces back to a source commit.</li>
+<li><strong>Health checks that mean something.</strong> A server takes traffic only after the model has loaded, its outputs pass sanity checks, and a warm-up request succeeds. A failed engine restarts itself.</li>
+<li><strong>Rollouts that drop no calls.</strong> Servers drain before they stop, and new ones must prove healthy before they take traffic.</li>
+<li><strong>Least privilege.</strong> Each server gets only the access it needs to serve the model.</li>
+<li><strong>Observable.</strong> Model-level metrics for requests in flight, time to first audio, duration, speed and how each utterance ended feed our monitoring and alerting.</li>
+</ul>
+<p>The process mattered as much as the code. Every phase ended at a review gate, every change got an independent review, and nothing went live until it passed a single-server check and a listening test.</p>
+<h2 id="the-scorecard">The scorecard</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Result</th>
+<th>How it was measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Natural sentence endings, offline</td>
+<td>4 of 10 → 9 of 10</td>
+<td>Fixed Urdu test set of ten sentences, fixed seeds</td>
+</tr>
+<tr>
+<td>Natural sentence endings, deployed</td>
+<td>8 of 10, and 2 stopped at about their natural end</td>
+<td>Same ten sentences through the streaming server</td>
+</tr>
+<tr>
+<td>Loudness spread</td>
+<td>−13…−55 dBFS → −21…−24 dBFS</td>
+<td>Same test set, before and after the reference voice</td>
+</tr>
+<tr>
+<td>Streaming seam quality</td>
+<td>7–14 dB → 46–52 dB</td>
+<td>Signal-to-noise vs a full decode</td>
+</tr>
+<tr>
+<td>Deployable image</td>
+<td>29.9 GB → 4.9 GB (6× smaller)</td>
+<td>Built images</td>
+</tr>
+<tr>
+<td>Cold start</td>
+<td>~37 min → ~3.3 min (11× faster)</td>
+<td>New server to ready</td>
+</tr>
+<tr>
+<td>First audio, one request, idle server</td>
+<td>0.36 s</td>
+<td>Server timing, one NVIDIA L4 (300 GB/s)</td>
+</tr>
+<tr>
+<td>First audio, one request, RTX PRO 6000</td>
+<td>about 0.13 s (0.09–0.22 s)</td>
+<td>Estimate, not yet measured on this model</td>
+</tr>
+<tr>
+<td>Generation speed</td>
+<td>2.3× faster than playback</td>
+<td>Real-time factor 0.44 (p95), one stream, one L4</td>
+</tr>
+<tr>
+<td>Load test</td>
+<td>60 → 120 requests/min, 2,730 requests</td>
+<td>Public endpoint, 4 → 9 servers, one L4 and up to three streams each</td>
+</tr>
+<tr>
+<td>First audio under load</td>
+<td>p50 0.52 s, p95 0.94 s</td>
+<td>Same test, remote client</td>
+</tr>
+<tr>
+<td>Served on first attempt</td>
+<td>98.6%</td>
+<td>Same test</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-these-numbers-do-not-show">What these numbers do not show</h2>
+<ul>
+<li><strong>The test set is small.</strong> The experiments use ten sentences and the wider check uses 30. “9 of 10” is a count on those sentences from an offline run, not a failure rate. Through the deployed streaming path the count is 8 of 10.</li>
+<li><strong>One test sentence is also the voice prompt.</strong> The transcript of the reference voice clip is one of the ten test sentences. That sentence already ended naturally in experiment 5, before the voice was added, so it does not change the step from 8 to 9.</li>
+<li><strong>Quality was judged by ear.</strong> We measured how each sentence ends, its length, its loudness and the seam signal-to-noise. We did not measure listener scores, word error rate or speaker similarity.</li>
+<li><strong>0.36 s is the best case.</strong> It is one request on an idle server, timed on the server. Under load and measured at a remote client, first audio is 0.52 s at the median and 0.94 s at p95.</li>
+<li><strong>First audio covers the speech step only.</strong> A voice-agent turn also spends time on speech recognition, turn detection and the language model.</li>
+<li><strong>The load is modest.</strong> The largest test peaked at two requests a second on nine L4s.</li>
+<li><strong>The RTX PRO 6000 figure is an estimate.</strong> The Urdu model has not run on that card.</li>
+<li><strong>Nothing here has been reproduced outside Sarj.</strong> Every number is our own measurement on our own test set. The audio clips let you hear three of the faults. They do not prove the counts.</li>
+</ul>
+<h2 id="what-we-would-do-again">What we would do again</h2>
+<p>A model that speaks is a chain of parts with different tolerances. Treating precision, streaming, serving and scaling as one measured system let us keep the backbone at 4 bits and spend precision where it is heard. Each experiment stayed small: ten sentences, one change, one ear. That is the part we would reuse on the next model.</p>
+<h2 id="next-every-millisecond-counts">Next: every millisecond counts</h2>
+<ul>
+<li><strong>Lower first audio still.</strong> A faster card, serving closer to callers, and batching full decoding steps across streams are the next levers. We have not yet measured the first or the last on this model.</li>
+<li><strong>The same method for every model.</strong> Isolate each part, verify against the reference, listen, simulate, then load-test. Our deployment steps are written into an internal runbook, so the next model starts from this one.</li>
+</ul>
+<h2 id="acknowledgments">Acknowledgments</h2>
+<p>Thank you to the engineers across modelling and platform at Sarj who built, reviewed and listened to every version of this. We build on a publicly released speech model, and on the public ONNX exports and published validation that made the part-by-part experiments possible.</p>
+<h2 id="references">References</h2>
+<ol>
+<li><a href="https://onnxruntime.ai/">ONNX Runtime</a>.</li>
+<li>NVIDIA, <a href="https://www.nvidia.com/en-us/data-center/l4/">L4 specifications</a>.</li>
+<li>NVIDIA, <a href="https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/">RTX PRO 6000 Blackwell Server Edition specifications</a>.</li>
+</ol>
+  <sarj-listening-samples id="listen-for-yourself" data-astro-cid-lvexfjo5="true"> <h2 data-astro-cid-lvexfjo5>Listen for yourself</h2> <p data-astro-cid-lvexfjo5>
+Three faults from this post, before and after the fix. Every clip is the model's own output for a fixed sentence
+    and seed, and none is a recording of a person. The clips are compressed to AAC for the web.
+</p> <section data-astro-cid-lvexfjo5> <h3 data-astro-cid-lvexfjo5>A sentence cut mid-way</h3> <p data-astro-cid-lvexfjo5>The first 4-bit build stopped this sentence a third of the way in. With the 16-bit audio heads swapped in, it ends on its own.</p> <p class="sentence" lang="ur" dir="rtl" data-astro-cid-lvexfjo5>السلام علیکم، آپ کی مرمت کا وقت کل صبح دس بجے طے ہو گیا ہے، اور ٹیکنیشن آنے سے آدھا گھنٹہ پہلے آپ کو فون کر کے وقت کی تصدیق کرے گا۔</p> <p class="sentence" data-astro-cid-lvexfjo5>Peace be upon you. Your repair is booked for ten o&#39;clock tomorrow morning, and the technician will call you half an hour before arriving to confirm the time.</p> <figure data-astro-cid-lvexfjo5> <figcaption data-astro-cid-lvexfjo5> <strong data-astro-cid-lvexfjo5>First 4-bit build.</strong> Stopped by the loop guard at 3.8 s. Random speaker. </figcaption> <audio controls preload="none" src="/blog/_astro/loop-first-4bit-build.C3Zy0exc.m4a" aria-label="First 4-bit build" data-astro-cid-lvexfjo5></audio> </figure><figure data-astro-cid-lvexfjo5> <figcaption data-astro-cid-lvexfjo5> <strong data-astro-cid-lvexfjo5>Full-precision reference.</strong> Runs the full 11.6 s. Random speaker. </figcaption> <audio controls preload="none" src="/blog/_astro/loop-full-precision-reference.QZQNIszr.m4a" aria-label="Full-precision reference" data-astro-cid-lvexfjo5></audio> </figure><figure data-astro-cid-lvexfjo5> <figcaption data-astro-cid-lvexfjo5> <strong data-astro-cid-lvexfjo5>4-bit backbone with 16-bit heads.</strong> Offline run at the sampling we serve (experiment 5). Ends on its own at 11.2 s. Random speaker. </figcaption> <audio controls preload="none" src="/blog/_astro/loop-16bit-heads-offline.Eo7PpH44.m4a" aria-label="4-bit backbone with 16-bit heads" data-astro-cid-lvexfjo5></audio> </figure><figure data-astro-cid-lvexfjo5> <figcaption data-astro-cid-lvexfjo5> <strong data-astro-cid-lvexfjo5>Deployed build.</strong> Streamed from a server with one NVIDIA L4, in the fixed voice. Ends on its own at 10.8 s. This sentence is also the transcript of the reference voice clip, so it is an easy case. </figcaption> <audio controls preload="none" src="/blog/_astro/loop-deployed-build.DIeF9RKN.m4a" aria-label="Deployed build" data-astro-cid-lvexfjo5></audio> </figure> </section><section data-astro-cid-lvexfjo5> <h3 data-astro-cid-lvexfjo5>A seam, with and without its future</h3> <p data-astro-cid-lvexfjo5>The full-precision reference clip, encoded into tokens and decoded twice. The deployed clip above is streamed with 8 frames of lookahead.</p> <p class="sentence" lang="ur" dir="rtl" data-astro-cid-lvexfjo5>السلام علیکم، آپ کی مرمت کا وقت کل صبح دس بجے طے ہو گیا ہے، اور ٹیکنیشن آنے سے آدھا گھنٹہ پہلے آپ کو فون کر کے وقت کی تصدیق کرے گا۔</p> <p class="sentence" data-astro-cid-lvexfjo5>Peace be upon you. Your repair is booked for ten o&#39;clock tomorrow morning, and the technician will call you half an hour before arriving to confirm the time.</p> <figure data-astro-cid-lvexfjo5> <figcaption data-astro-cid-lvexfjo5> <strong data-astro-cid-lvexfjo5>Decoded in chunks, no lookahead.</strong> Scores 10.4 dB against the whole decode. Listen for a rough edge about twice a second. </figcaption> <audio controls preload="none" src="/blog/_astro/seam-chunked-no-lookahead.DWlvVocW.m4a" aria-label="Decoded in chunks, no lookahead" data-astro-cid-lvexfjo5></audio> </figure><figure data-astro-cid-lvexfjo5> <figcaption data-astro-cid-lvexfjo5> <strong data-astro-cid-lvexfjo5>Decoded whole.</strong> The same tokens in one pass. Streamed audio is scored against this. </figcaption> <audio controls preload="none" src="/blog/_astro/seam-whole-decode.DtH68uwQ.m4a" aria-label="Decoded whole" data-astro-cid-lvexfjo5></audio> </figure> </section><section data-astro-cid-lvexfjo5> <h3 data-astro-cid-lvexfjo5>The word that went missing</h3> <p data-astro-cid-lvexfjo5>The loop guard counted the silence after the last word as a loop, and its trim cut into the word.</p> <p class="sentence" lang="ur" dir="rtl" data-astro-cid-lvexfjo5>آپ کا اکاؤنٹ اب مکمل طور پر فعال ہو چکا ہے۔</p> <p class="sentence" data-astro-cid-lvexfjo5>Your account is now fully active.</p> <figure data-astro-cid-lvexfjo5> <figcaption data-astro-cid-lvexfjo5> <strong data-astro-cid-lvexfjo5>Before the silence rule.</strong> Stopped at 3.4 s, with the end of the last word cut. </figcaption> <audio controls preload="none" src="/blog/_astro/last-word-cut.DcwPg8-p.m4a" aria-label="Before the silence rule" data-astro-cid-lvexfjo5></audio> </figure><figure data-astro-cid-lvexfjo5> <figcaption data-astro-cid-lvexfjo5> <strong data-astro-cid-lvexfjo5>After the silence rule.</strong> The word ends, followed by 0.6 s of silence. </figcaption> <audio controls preload="none" src="/blog/_astro/last-word-fixed.VrQs0BDV.m4a" aria-label="After the silence rule" data-astro-cid-lvexfjo5></audio> </figure> </section> </sarj-listening-samples><script type="module">var e=class extends HTMLElement{connectedCallback(){let e=document.getElementById(`the-scorecard`);e&&e.parentElement===this.parentElement&&e.previousElementSibling!==this&&e.before(this)}};customElements.define(`sarj-listening-samples`,e);</script> </div> </div> </div> </div> </article> <div class="band"> <div class="frame"><nav class="post-nav" aria-label="More articles">  <a href="/blog/sarj-speech-models/" class="post-nav__link post-nav__link--next" rel="next"> <span class="post-nav__label eyebrow">Older</span> <p class="post-nav__title">SARJ Speech Models: Built for Voice Agents</p> <span class="arrow-link">
+Read older
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg> </span> </a> </nav></div> </div></main> <footer class="site-footer"> <div class="band"> <div class="frame frame--padded site-footer__grid"> <div> <img class="site-brand__logo" src="/blog/logo.svg" alt="Sarj AI" width="50" height="28" decoding="async"> </div> <div class="site-footer__columns"> <div> <p class="eyebrow">Blog</p> <ul> <li><a href="/blog/rss.xml">RSS feed</a></li> <li><a href="/blog/admin/">Editor sign-in</a></li> </ul> </div> <div> <p class="eyebrow">Sarj</p> <ul> <li><a href="https://sarj.ai/book-a-demo">Book a demo</a></li> <li><a href="https://github.com/sarj-ai" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/company/sarj-ai" target="_blank" rel="noopener noreferrer">LinkedIn</a></li> </ul> </div> </div> </div> </div> <div class="band"> <div class="frame frame--padded site-footer__base"> <p class="meta">© 2026 Sarj AI</p> <a class="meta back-to-top" href="#main-content">Back to top ↑</a> </div> </div> <div class="site-footer__horizon" aria-hidden="true"></div> </footer> <script>
+  (() => {
+    window.__sarjThemeLifecycleController?.abort();
+    window.__sarjLayoutController?.abort();
+    const lifecycle = new AbortController();
+    window.__sarjThemeLifecycleController = lifecycle;
+
+    function init() {
+      window.__sarjLayoutController?.abort();
+      const controller = new AbortController();
+      window.__sarjLayoutController = controller;
+      preloadTheme();
+      for (const [index, element] of document.querySelectorAll(".animate").entries()) {
+        element.style.setProperty("--stagger", index);
+      }
+      const toggle = document.getElementById("theme-toggle");
+      if (toggle) {
+        toggle.hidden = false;
+        toggle.onclick = null;
+        toggle.addEventListener("click", () => {
+          const dark = !document.documentElement.classList.contains("dark");
+          const selected = dark ? "dark" : "light";
+          window.__sarjThemePreference = selected;
+          try {
+            window.localStorage.setItem("theme", selected);
+          } catch {
+            // The current tab still remembers the choice when browser storage is unavailable.
+          }
+          toggleTheme(dark);
+        }, { signal: controller.signal });
+      }
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+        if (readThemePreference() === "system") toggleTheme(event.matches);
+      }, { signal: controller.signal });
+      window.addEventListener("storage", (event) => {
+        if (event.key !== "theme" && event.key !== null) return;
+        window.__sarjThemePreference = event.newValue === "dark" || event.newValue === "light" ? event.newValue : "system";
+        preloadTheme();
+      }, { signal: controller.signal });
+    }
+
+    document.addEventListener("astro:before-swap", () => {
+      window.__sarjLayoutController?.abort();
+    }, { signal: lifecycle.signal });
+    document.addEventListener("astro:after-swap", init, { signal: lifecycle.signal });
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init, { once: true, signal: lifecycle.signal });
+    } else {
+      init();
+    }
+  })();
+</script> </body> </html>

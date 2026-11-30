@@ -1,0 +1,668 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <meta name="color-scheme" content="light dark"> <meta name="theme-color" content="#111014"> <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"> <meta name="theme-color" content="#111014" media="(prefers-color-scheme: dark)"> <meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://sarj.ai/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"><link rel="icon" type="image/x-icon" href="/blog/favicon.ico?v=sarj-ai-20260810" sizes="any"> <link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16.png?v=sarj-ai-20260810"> <link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32.png?v=sarj-ai-20260810"> <link rel="icon" type="image/png" sizes="48x48" href="/blog/favicon-48.png?v=sarj-ai-20260810"> <link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png?v=sarj-ai-20260810"> <link rel="manifest" href="/blog/site.webmanifest?v=sarj-ai-20260810"> <style>@font-face{font-family:Geist-5bca48a19b03ffee;src:url("/blog/_astro/fonts/3ef2e4bee4a65258.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:"Geist-5bca48a19b03ffee fallback: Arial";src:local("Arial");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:104.7553%;ascent-override:95.9379%;descent-override:28.1609%;line-gap-override:0%;}:root{--font-geist:Geist-5bca48a19b03ffee,"Geist-5bca48a19b03ffee fallback: Arial",ui-sans-serif,system-ui,sans-serif;}</style> <style>@font-face{font-family:Newsreader-1529d79b3dec4d7e;src:url("/blog/_astro/fonts/6e9eb6a43d052e14.woff2") format("woff2");font-display:swap;font-weight:200 800;font-style:normal;}@font-face{font-family:Newsreader-1529d79b3dec4d7e;src:url("/blog/_astro/fonts/41451b6ab632259b.woff2") format("woff2");font-display:swap;font-weight:200 800;font-style:italic;}@font-face{font-family:"Newsreader-1529d79b3dec4d7e fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:200 800;font-style:normal;size-adjust:100.6769%;ascent-override:73.0058%;descent-override:26.3218%;line-gap-override:0%;}@font-face{font-family:"Newsreader-1529d79b3dec4d7e fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:200 800;font-style:italic;size-adjust:100.6769%;ascent-override:73.0058%;descent-override:26.3218%;line-gap-override:0%;}:root{--font-newsreader:Newsreader-1529d79b3dec4d7e,"Newsreader-1529d79b3dec4d7e fallback: Times New Roman",Georgia,serif;}</style> <style>@font-face{font-family:"Geist Mono-ad2f17361333e7ca";src:url("/blog/_astro/fonts/92ebe19a309fef75.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:"Geist Mono-ad2f17361333e7ca fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:99.9837%;ascent-override:100.5164%;descent-override:29.5048%;}:root{--font-geist-mono:"Geist Mono-ad2f17361333e7ca","Geist Mono-ad2f17361333e7ca fallback: Courier New",ui-monospace,monospace;}</style>  <link rel="canonical" href="https://sarj.ai/blog/"> <title>Articles | Sarj AI Blog</title> <meta name="title" content="Articles | Sarj AI Blog"> <meta name="description" content="Articles from Sarj AI."> <meta name="robots" content="index, follow, max-image-preview:large">  <meta property="og:type" content="website"><meta property="og:url" content="https://sarj.ai/blog/"><meta property="og:title" content="Articles"><meta property="og:description" content="Articles from Sarj AI."><meta property="og:image" content="https://sarj.ai/blog/og/home.png"><meta property="og:site_name" content="Sarj AI Blog"><meta property="og:locale" content="en_US"> <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Articles">    <meta name="twitter:card" content="summary_large_image"><meta name="twitter:url" content="https://sarj.ai/blog/"><meta name="twitter:title" content="Articles"><meta name="twitter:description" content="Articles from Sarj AI."><meta name="twitter:image" content="https://sarj.ai/blog/og/home.png"> <link rel="alternate" type="application/rss+xml" title="Sarj AI Blog" href="/blog/rss.xml"> <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sarj AI Blog","url":"https://sarj.ai/blog/","description":"Articles from Sarj AI.","inLanguage":"en"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Articles"}]}</script>  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;61184be2af4740fc9eed922e5f9d5067&quot;}"></script> <script>
+  function toggleTheme(dark) {
+    const root = document.documentElement;
+    if (root.classList.contains("dark") !== dark) {
+      const css = document.createElement("style");
+      css.appendChild(document.createTextNode("* { transition: none !important; }"));
+      document.head.appendChild(css);
+      root.classList.toggle("dark", dark);
+      void window.getComputedStyle(css).opacity;
+      document.head.removeChild(css);
+    }
+    const button = document.getElementById("theme-toggle");
+    if (button) {
+      button.setAttribute("aria-pressed", dark ? "true" : "false");
+      button.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+  }
+
+  function readThemePreference() {
+    const cached = window.__sarjThemePreference;
+    if (cached === "dark" || cached === "light" || cached === "system") return cached;
+    let selected;
+    try {
+      selected = window.localStorage.getItem("theme");
+    } catch {
+      selected = "system";
+    }
+    window.__sarjThemePreference = selected === "dark" || selected === "light" ? selected : "system";
+    return window.__sarjThemePreference;
+  }
+
+  function preloadTheme() {
+    const selected = readThemePreference();
+    toggleTheme(selected === "dark" || (selected === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches));
+  }
+  preloadTheme();
+</script><link rel="stylesheet" href="/blog/_astro/Layout.D4nZYA_9.css"><link rel="stylesheet" href="/blog/_astro/PostCover.CyrP00B8.css"><style>[data-astro-transition-scope="astro-v5paxn7m-1"] { view-transition-name: title-the-art-of-inferencing; }@layer astro { ::view-transition-old(title-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-v5paxn7m-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-v5paxn7m-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-v5paxn7m-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-v5paxn7m-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-v5paxn7m-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-v5paxn7m-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-v5paxn7m-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-v5paxn7m-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-jq7fwr54-2"] { view-transition-name: cover-the-art-of-inferencing; }@layer astro { ::view-transition-old(cover-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cover-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cover-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cover-the-art-of-inferencing) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-ctw6tq44-3"] { view-transition-name: title-sarj-speech-models; }@layer astro { ::view-transition-old(title-sarj-speech-models) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-sarj-speech-models) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-sarj-speech-models) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-sarj-speech-models) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-ctw6tq44-3"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-ctw6tq44-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-ctw6tq44-3"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-ctw6tq44-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-ctw6tq44-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-ctw6tq44-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-ctw6tq44-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-ctw6tq44-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-ctw6tq44-4"] { view-transition-name: title-2026-11-13-how-we-build-the-sarj-mobile-sdk; }@layer astro { ::view-transition-old(title-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-ctw6tq44-4"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-ctw6tq44-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-ctw6tq44-4"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-ctw6tq44-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-ctw6tq44-4"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-ctw6tq44-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-ctw6tq44-4"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-ctw6tq44-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-ctw6tq44-5"] { view-transition-name: title-2026-11-12-engineering-at-sarj; }@layer astro { ::view-transition-old(title-2026-11-12-engineering-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-2026-11-12-engineering-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-2026-11-12-engineering-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-2026-11-12-engineering-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-ctw6tq44-5"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-ctw6tq44-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-ctw6tq44-5"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-ctw6tq44-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-ctw6tq44-5"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-ctw6tq44-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-ctw6tq44-5"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-ctw6tq44-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-ctw6tq44-6"] { view-transition-name: title-2026-09-13-how-do-you-test-a-phone-call-interactive; }@layer astro { ::view-transition-old(title-2026-09-13-how-do-you-test-a-phone-call-interactive) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-2026-09-13-how-do-you-test-a-phone-call-interactive) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-2026-09-13-how-do-you-test-a-phone-call-interactive) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-2026-09-13-how-do-you-test-a-phone-call-interactive) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-ctw6tq44-6"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-ctw6tq44-6"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-ctw6tq44-6"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-ctw6tq44-6"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-ctw6tq44-6"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-ctw6tq44-6"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-ctw6tq44-6"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-ctw6tq44-6"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-ctw6tq44-7"] { view-transition-name: title-2026-08-16-kudos-to-kidus-how-my-mornings-plan-themselves; }@layer astro { ::view-transition-old(title-2026-08-16-kudos-to-kidus-how-my-mornings-plan-themselves) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-2026-08-16-kudos-to-kidus-how-my-mornings-plan-themselves) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-2026-08-16-kudos-to-kidus-how-my-mornings-plan-themselves) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-2026-08-16-kudos-to-kidus-how-my-mornings-plan-themselves) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-ctw6tq44-7"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-ctw6tq44-7"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-ctw6tq44-7"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-ctw6tq44-7"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-ctw6tq44-7"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-ctw6tq44-7"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-ctw6tq44-7"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-ctw6tq44-7"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-ctw6tq44-8"] { view-transition-name: title-2026-08-16-the-blessings-of-working-at-sarj; }@layer astro { ::view-transition-old(title-2026-08-16-the-blessings-of-working-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-2026-08-16-the-blessings-of-working-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-2026-08-16-the-blessings-of-working-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-2026-08-16-the-blessings-of-working-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-ctw6tq44-8"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-ctw6tq44-8"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-ctw6tq44-8"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-ctw6tq44-8"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-ctw6tq44-8"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-ctw6tq44-8"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-ctw6tq44-8"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-ctw6tq44-8"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-ctw6tq44-9"] { view-transition-name: title-vim-fu; }@layer astro { ::view-transition-old(title-vim-fu) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(title-vim-fu) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(title-vim-fu) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(title-vim-fu) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-ctw6tq44-9"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-ctw6tq44-9"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-ctw6tq44-9"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-ctw6tq44-9"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-ctw6tq44-9"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-ctw6tq44-9"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-ctw6tq44-9"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-ctw6tq44-9"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-jq7fwr54-10"] { view-transition-name: cover-sarj-speech-models; }@layer astro { ::view-transition-old(cover-sarj-speech-models) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cover-sarj-speech-models) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cover-sarj-speech-models) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cover-sarj-speech-models) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-10"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-10"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-10"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-10"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-10"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-10"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-10"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-10"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-jq7fwr54-11"] { view-transition-name: cover-2026-11-13-how-we-build-the-sarj-mobile-sdk; }@layer astro { ::view-transition-old(cover-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cover-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cover-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cover-2026-11-13-how-we-build-the-sarj-mobile-sdk) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-11"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-11"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-11"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-11"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-11"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-11"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-11"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-11"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-jq7fwr54-12"] { view-transition-name: cover-2026-11-12-engineering-at-sarj; }@layer astro { ::view-transition-old(cover-2026-11-12-engineering-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cover-2026-11-12-engineering-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cover-2026-11-12-engineering-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cover-2026-11-12-engineering-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-12"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-12"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-12"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-12"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-12"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-12"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-12"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-12"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-jq7fwr54-13"] { view-transition-name: cover-2026-09-13-how-do-you-test-a-phone-call-interactive; }@layer astro { ::view-transition-old(cover-2026-09-13-how-do-you-test-a-phone-call-interactive) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cover-2026-09-13-how-do-you-test-a-phone-call-interactive) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cover-2026-09-13-how-do-you-test-a-phone-call-interactive) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cover-2026-09-13-how-do-you-test-a-phone-call-interactive) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-13"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-13"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-13"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-13"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-13"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-13"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-13"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-13"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-jq7fwr54-14"] { view-transition-name: cover-2026-08-16-kudos-to-kidus-how-my-mornings-plan-themselves; }@layer astro { ::view-transition-old(cover-2026-08-16-kudos-to-kidus-how-my-mornings-plan-themselves) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cover-2026-08-16-kudos-to-kidus-how-my-mornings-plan-themselves) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cover-2026-08-16-kudos-to-kidus-how-my-mornings-plan-themselves) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cover-2026-08-16-kudos-to-kidus-how-my-mornings-plan-themselves) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-14"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-14"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-14"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-14"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-14"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-14"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-14"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-14"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-jq7fwr54-15"] { view-transition-name: cover-2026-08-16-the-blessings-of-working-at-sarj; }@layer astro { ::view-transition-old(cover-2026-08-16-the-blessings-of-working-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cover-2026-08-16-the-blessings-of-working-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cover-2026-08-16-the-blessings-of-working-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cover-2026-08-16-the-blessings-of-working-at-sarj) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-15"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-15"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-15"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-15"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-15"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-15"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-15"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-15"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-jq7fwr54-16"] { view-transition-name: cover-vim-fu; }@layer astro { ::view-transition-old(cover-vim-fu) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cover-vim-fu) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cover-vim-fu) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cover-vim-fu) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-16"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-16"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-16"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-16"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-jq7fwr54-16"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-jq7fwr54-16"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-jq7fwr54-16"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-jq7fwr54-16"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-typyj2n2-17"] { view-transition-name: astro-typyj2n2-17; }@layer astro { ::view-transition-old(astro-typyj2n2-17) { animation: none; opacity: 0; mix-blend-mode: normal; }::view-transition-new(astro-typyj2n2-17) { animation: none; mix-blend-mode: normal; }::view-transition-group(astro-typyj2n2-17) { animation: none } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-typyj2n2-17"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-typyj2n2-17"] { animation: none; mix-blend-mode: normal; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-typyj2n2-17"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-typyj2n2-17"] { animation: none; mix-blend-mode: normal; }</style></head> <body data-surface="blog" data-page="page"> <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-[var(--ink-strong)] focus:px-4 focus:py-2 focus:text-[var(--page)]">Skip to content</a> <header data-astro-transition-scope="astro-typyj2n2-17" class="site-header"> <div class="site-header__inner"> <a class="site-brand" href="/blog/" aria-label="Sarj AI Blog home"> <img class="site-brand__logo" src="/blog/logo.svg" alt="" width="50" height="28" decoding="async"> </a> <div class="site-header__actions"> <a class="icon-button" href="/blog/rss.xml" aria-label="Subscribe via RSS" title="Subscribe via RSS"> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="5" cy="19" r="1" fill="currentColor"></circle><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path></svg> </a> <button class="icon-button" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" hidden> <svg class="theme-icon--light" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg> <svg class="theme-icon--dark" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg> </button> <a class="button button--ink site-header__cta" href="https://sarj.ai/book-a-demo">Talk to a Human</a> </div> </div> <div class="read-progress" aria-hidden="true"></div> </header> <main id="main-content" tabindex="-1" class="flex-1"> <h1 class="sr-only">Sarj AI Blog</h1> <div class="band band--intro" aria-hidden="true"><div class="frame"></div></div> <section class="band" aria-labelledby="latest-title"> <div class="frame"> <a href="/blog/the-art-of-inferencing/" class="featured animate"> <div class="featured__cover-frame"> <div data-astro-transition-scope="astro-jq7fwr54-2" class="post-cover featured__cover" style="--cover-tint: linear-gradient(#8fb4e6, #8f9fd0)" aria-hidden="true">  <img src="/blog/_astro/backdrop.DgNQI9P8_Z18NOTv.webp" srcset="/blog/_astro/backdrop.DgNQI9P8_Z10Soz5.webp 480w, /blog/_astro/backdrop.DgNQI9P8_Z16RFwo.webp 800w, /blog/_astro/backdrop.DgNQI9P8_Z1jnc6G.webp 1200w, /blog/_astro/backdrop.DgNQI9P8_Z18NOTv.webp 1600w" alt sizes="(min-width: 64rem) 50rem, 100vw" loading="eager" fetchpriority="high" decoding="async" width="1600" height="1000" class="post-cover__backdrop"> <div class="post-cover__scene"><div class="cv-stage" data-astro-cid-34jiamnc> <div class="cv-pill cv-shadow cv-abs" style="left: 9em; right: 9em; top: 13.5em"> <div class="cv-pill__who"> <span class="cv-orb"></span> <div> <div class="cv-name">Sarj Blog</div> <div class="cv-meta">The Art of Inferencing</div> </div> </div> <span class="cv-wave"><span style="height: 0.3em"></span><span style="height: 0.9em"></span><span style="height: 1.4em"></span><span style="height: 0.9em"></span><span style="height: 0.3em"></span></span> </div> </div></div> </div> </div> <div class="featured__body"> <div class="featured__text"> <p id="latest-title" class="eyebrow">Latest</p> <h2 class="display display--md"><span data-astro-transition-scope="astro-v5paxn7m-1" class="title-underline">The Art of Inferencing</span></h2> <p class="lead">Six controlled experiments, one 13 MB culprit, and the serving stack behind Sarj&#39;s Urdu voice. How we run a 4-billion-parameter speech model with a 4-bit backbone in a live product.</p> </div> <div class="grid gap-5"> <div class="meta"> <time datetime="2026-11-28T00:00:00.000Z"> Nov 28, 2026 </time> <span>By Asad Soomro</span> </div> <span class="arrow-link">
+Read article
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg> </span> </div> </div> </a> </div> </section><div class="band band--spacer" aria-hidden="true"></div> <section class="band" aria-labelledby="archive-title"> <div class="frame"> <div class="section-head frame--padded border-b"> <h2 id="archive-title" class="eyebrow">All articles</h2> <p class="meta">8 articles</p> </div> <div class="post-grid-clip"> <ul class="post-grid"> <li class="reveal"><a href="/blog/sarj-speech-models/" class="post-card"> <div class="post-card__cover-frame"> <div data-astro-transition-scope="astro-jq7fwr54-10" class="post-cover post-card__cover" style="--cover-tint: linear-gradient(#a2bfbd, #546e73)" aria-hidden="true">  <img src="/blog/_astro/backdrop.D9rKwbc-_ZM1nH8.webp" srcset="/blog/_astro/backdrop.D9rKwbc-_Zb9y4Y.webp 480w, /blog/_astro/backdrop.D9rKwbc-_Zh8P2i.webp 800w, /blog/_astro/backdrop.D9rKwbc-_ZWzJTj.webp 1200w, /blog/_astro/backdrop.D9rKwbc-_ZM1nH8.webp 1600w" alt sizes="(min-width: 64rem) 27rem, (min-width: 48rem) 50vw, 100vw" loading="lazy" fetchpriority="auto" decoding="async" width="1600" height="1000" class="post-cover__backdrop"> <div class="post-cover__scene"><div class="cv-stage" data-astro-cid-3ne7fz6v> <div class="speech-card cv-abs cv-card cv-shadow" data-astro-cid-3ne7fz6v> <div class="cv-card__inner" data-astro-cid-3ne7fz6v> <div class="speech-brand" data-astro-cid-3ne7fz6v> <span class="cv-orb" style="--orb: 2.6em"></span> <span data-astro-cid-3ne7fz6v>SARJ Speech</span> <span class="cv-wave"><span style="height: 0.3em"></span><span style="height: 0.9em"></span><span style="height: 1.4em"></span><span style="height: 0.9em"></span><span style="height: 0.3em"></span></span> </div> <div class="speech-transcript" data-astro-cid-3ne7fz6v> <div class="speech-label" data-astro-cid-3ne7fz6v>Speech recognition</div> <p lang="ar" dir="rtl" data-astro-cid-3ne7fz6v>من مطار <span data-astro-cid-3ne7fz6v>بيشة</span></p> <div class="speech-vocabulary" data-astro-cid-3ne7fz6v> <span data-astro-cid-3ne7fz6v>Vocabulary hints</span> <span lang="ar" dir="rtl" data-astro-cid-3ne7fz6v>بيشة</span> </div> </div> <div class="speech-capabilities" data-astro-cid-3ne7fz6v> <div data-astro-cid-3ne7fz6v><span class="cv-check" data-astro-cid-3ne7fz6v></span><span data-astro-cid-3ne7fz6v>End of turn</span></div> <div data-astro-cid-3ne7fz6v><span class="cv-wave"><span style="height: 0.3em"></span><span style="height: 0.9em"></span><span style="height: 1.4em"></span><span style="height: 0.9em"></span><span style="height: 0.3em"></span></span><span data-astro-cid-3ne7fz6v>Speech generation</span></div> </div> </div> </div> </div></div> </div> </div> <div class="post-card__body">  <h3 class="post-card__title"><span data-astro-transition-scope="astro-ctw6tq44-3" class="title-underline">SARJ Speech Models: Built for Voice Agents</span></h3> <p class="post-card__excerpt">Arabic, English and Urdu speech models, with vocabulary hints, conversational context, end-of-turn detection and expressive voices.</p> <div class="post-card__meta meta"> <time datetime="2026-11-27T00:00:00.000Z"> Nov 27, 2026 </time> <span>By Ibrahim Salah</span> <span>6 min read</span> </div> </div> </a></li><li class="reveal"><a href="/blog/2026-11-13-how-we-build-the-sarj-mobile-sdk/" class="post-card"> <div class="post-card__cover-frame"> <div data-astro-transition-scope="astro-jq7fwr54-11" class="post-cover post-card__cover" style="--cover-tint: linear-gradient(#4b4e8c, #4f3f48)" aria-hidden="true">  <img src="/blog/_astro/backdrop.Dx-rbpjn_2opN5Q.webp" srcset="/blog/_astro/backdrop.Dx-rbpjn_ZeSkcS.webp 480w, /blog/_astro/backdrop.Dx-rbpjn_ZkRBac.webp 800w, /blog/_astro/backdrop.Dx-rbpjn_2dQqSF.webp 1200w, /blog/_astro/backdrop.Dx-rbpjn_2opN5Q.webp 1600w" alt sizes="(min-width: 64rem) 27rem, (min-width: 48rem) 50vw, 100vw" loading="lazy" fetchpriority="auto" decoding="async" width="1600" height="1000" class="post-cover__backdrop"> <div class="post-cover__scene"><div class="cv-stage" data-astro-cid-glm7vv5d> <div class="cv-abs cv-phone cv-shadow" style="left: 7.5em; top: 1.6em; width: 15.4em; height: 28.8em" data-astro-cid-glm7vv5d> <div class="cv-phone__screen" data-astro-cid-glm7vv5d> <div class="cv-phone__notch" data-astro-cid-glm7vv5d></div> <div class="cv-phone__who" data-astro-cid-glm7vv5d> <span class="cv-orb" style="--orb: 2.2em"></span> <span class="cv-name" data-astro-cid-glm7vv5d>Sarj AI</span> </div> <div class="cv-phone__modes" data-astro-cid-glm7vv5d> <span class="cv-phone__mode cv-phone__mode--active" data-astro-cid-glm7vv5d>Chat</span> <span class="cv-phone__mode" data-astro-cid-glm7vv5d>Voice</span> </div> <div class="cv-phone__transcript" data-astro-cid-glm7vv5d> <span class="cv-phone__line" style="width: 72%" data-astro-cid-glm7vv5d></span><span class="cv-phone__line cv-phone__line--user" style="width: 54%" data-astro-cid-glm7vv5d></span><span class="cv-phone__line" style="width: 64%" data-astro-cid-glm7vv5d></span> </div> <div class="cv-phone__composer" data-astro-cid-glm7vv5d> <span data-astro-cid-glm7vv5d>Type or just talk</span> <span class="cv-wave"><span style="height: 0.3em"></span><span style="height: 0.9em"></span><span style="height: 1.4em"></span><span style="height: 0.9em"></span><span style="height: 0.3em"></span></span> </div> </div> </div> <div class="cv-abs cv-card cv-shadow" style="left: 26.4em; top: 8.6em; width: 20.6em" data-astro-cid-glm7vv5d> <div class="cv-card__inner" data-astro-cid-glm7vv5d> <div class="cv-card__title" data-astro-cid-glm7vv5d>One setup call</div> <div class="cv-row" data-astro-cid-glm7vv5d> <span class="cv-row__label" data-astro-cid-glm7vv5d>UI</span> <span class="cv-row__value" data-astro-cid-glm7vv5d>Chat · Voice</span> </div><div class="cv-row" data-astro-cid-glm7vv5d> <span class="cv-row__label" data-astro-cid-glm7vv5d>Core</span> <span class="cv-row__value" data-astro-cid-glm7vv5d>Conversation · Voice calls</span> </div> <div class="cv-row" data-astro-cid-glm7vv5d> <span class="cv-row__label" data-astro-cid-glm7vv5d>One package per platform</span> </div> <div class="cv-platforms" data-astro-cid-glm7vv5d><span class="cv-tag" data-astro-cid-glm7vv5d>iOS</span><span class="cv-tag" data-astro-cid-glm7vv5d>Android</span></div> </div> </div> </div></div> </div> </div> <div class="post-card__body">  <h3 class="post-card__title"><span data-astro-transition-scope="astro-ctw6tq44-4" class="title-underline">How we build the Sarj mobile SDK</span></h3> <p class="post-card__excerpt">How we build mobile SDKs that drop into our clients&#39; apps, and what we&#39;ve learned along the way.</p> <div class="post-card__meta meta"> <time datetime="2026-11-13T00:00:00.000Z"> Nov 13, 2026 </time> <span>By Shahbaz Sajjad</span> <span>2 min read</span> </div> </div> </a></li><li class="reveal"><a href="/blog/2026-11-12-engineering-at-sarj/" class="post-card"> <div class="post-card__cover-frame"> <div data-astro-transition-scope="astro-jq7fwr54-12" class="post-cover post-card__cover" style="--cover-tint: linear-gradient(#8fb4e6, #8f9fd0)" aria-hidden="true">  <img src="/blog/_astro/backdrop.DgNQI9P8_Z18NOTv.webp" srcset="/blog/_astro/backdrop.DgNQI9P8_Z10Soz5.webp 480w, /blog/_astro/backdrop.DgNQI9P8_Z16RFwo.webp 800w, /blog/_astro/backdrop.DgNQI9P8_Z1jnc6G.webp 1200w, /blog/_astro/backdrop.DgNQI9P8_Z18NOTv.webp 1600w" alt sizes="(min-width: 64rem) 27rem, (min-width: 48rem) 50vw, 100vw" loading="lazy" fetchpriority="auto" decoding="async" width="1600" height="1000" class="post-cover__backdrop"> <div class="post-cover__scene"><div class="cv-stage" data-astro-cid-34jiamnc> <div class="cv-pill cv-shadow cv-abs" style="left: 9em; right: 9em; top: 13.5em"> <div class="cv-pill__who"> <span class="cv-orb"></span> <div> <div class="cv-name">Sarj Blog</div> <div class="cv-meta">A Day in the Life of an Engineer at Sarj</div> </div> </div> <span class="cv-wave"><span style="height: 0.3em"></span><span style="height: 0.9em"></span><span style="height: 1.4em"></span><span style="height: 0.9em"></span><span style="height: 0.3em"></span></span> </div> </div></div> </div> </div> <div class="post-card__body">  <h3 class="post-card__title"><span data-astro-transition-scope="astro-ctw6tq44-5" class="title-underline">A Day in the Life of an Engineer at Sarj</span></h3> <p class="post-card__excerpt">No set hours and no morning standup. So what does a day actually look like?</p> <div class="post-card__meta meta"> <time datetime="2026-11-12T00:00:00.000Z"> Nov 12, 2026 </time> <span>By Shahbaz Sajjad</span> <span>2 min read</span> </div> </div> </a></li><li class="reveal"><a href="/blog/2026-09-13-how-do-you-test-a-phone-call-interactive/" class="post-card"> <div class="post-card__cover-frame"> <div data-astro-transition-scope="astro-jq7fwr54-13" class="post-cover post-card__cover" style="--cover-tint: linear-gradient(#c7af84, #634024)" aria-hidden="true">  <img src="/blog/_astro/backdrop.CE60MArF_ZOCQMU.webp" srcset="/blog/_astro/backdrop.CE60MArF_Z2tkbrI.webp 480w, /blog/_astro/backdrop.CE60MArF_2uRFoT.webp 800w, /blog/_astro/backdrop.CE60MArF_Z10ce06.webp 1200w, /blog/_astro/backdrop.CE60MArF_ZOCQMU.webp 1600w" alt sizes="(min-width: 64rem) 27rem, (min-width: 48rem) 50vw, 100vw" loading="lazy" fetchpriority="auto" decoding="async" width="1600" height="1000" class="post-cover__backdrop"> <div class="post-cover__scene"><div class="cv-stage" data-astro-cid-fopwt6yx> <div class="cv-abs cv-card cv-shadow" style="left: 13em; top: 7em; width: 26em" data-astro-cid-fopwt6yx> <div class="cv-card__inner" data-astro-cid-fopwt6yx> <div class="cv-canary" data-astro-cid-fopwt6yx> <span class="cv-canary__mark" data-astro-cid-fopwt6yx><svg aria-hidden="true" viewBox="0 0 12 11" width="16" height="14.7" shape-rendering="crispEdges" focusable="false"> <g fill="#392868"><rect x="4" y="0" width="4" height="1"></rect><rect x="3" y="1" width="1" height="1"></rect><rect x="8" y="1" width="1" height="1"></rect></g><g fill="#FFD43B"><rect x="4" y="1" width="4" height="1"></rect><rect x="5" y="2" width="4" height="1"></rect><rect x="2" y="3" width="1" height="1"></rect><rect x="5" y="3" width="2" height="1"></rect><rect x="9" y="3" width="1" height="1"></rect><rect x="1" y="4" width="3" height="1"></rect><rect x="5" y="4" width="2" height="1"></rect><rect x="9" y="4" width="1" height="1"></rect><rect x="1" y="5" width="2" height="1"></rect><rect x="6" y="5" width="4" height="1"></rect><rect x="1" y="6" width="1" height="1"></rect><rect x="7" y="6" width="3" height="1"></rect><rect x="5" y="7" width="2" height="1"></rect><rect x="4" y="8" width="3" height="1"></rect></g><g fill="#BCB8D1"><rect x="3" y="2" width="2" height="1"></rect><rect x="3" y="3" width="2" height="1"></rect><rect x="4" y="4" width="1" height="1"></rect><rect x="5" y="5" width="1" height="1"></rect><rect x="6" y="6" width="1" height="1"></rect><rect x="7" y="7" width="3" height="1"></rect></g><g fill="#0B0A14"><rect x="7" y="3" width="1" height="1"></rect><rect x="7" y="4" width="2" height="1"></rect></g><g fill="#F7F5FF"><rect x="8" y="3" width="1" height="1"></rect></g><g fill="#E0A81E"><rect x="3" y="5" width="2" height="1"></rect><rect x="2" y="6" width="4" height="1"></rect><rect x="1" y="7" width="4" height="1"></rect><rect x="2" y="8" width="2" height="1"></rect><rect x="7" y="8" width="2" height="1"></rect><rect x="3" y="9" width="5" height="1"></rect></g><g fill="#FF9F43"><rect x="10" y="5" width="2" height="1"></rect><rect x="10" y="6" width="1" height="1"></rect><rect x="4" y="10" width="1" height="1"></rect><rect x="6" y="10" width="1" height="1"></rect></g><g fill="#E4E1F0"><rect x="10" y="7" width="1" height="1"></rect></g> </svg></span> <span data-astro-cid-fopwt6yx> <span class="cv-name" data-astro-cid-fopwt6yx>Canary</span> <span class="cv-meta" data-astro-cid-fopwt6yx>Calls production every hour</span> </span> <span class="cv-tag cv-tag--ok" data-astro-cid-fopwt6yx><span class="cv-dot" data-astro-cid-fopwt6yx></span>All good</span> </div> <div class="cv-row" data-astro-cid-fopwt6yx><span class="cv-row__label" data-astro-cid-fopwt6yx><span class="cv-check" data-astro-cid-fopwt6yx></span>Dialed in over real phone lines</span></div> <div class="cv-row" data-astro-cid-fopwt6yx><span class="cv-row__label" data-astro-cid-fopwt6yx><span class="cv-check" data-astro-cid-fopwt6yx></span>Agent spoke</span><span class="cv-row__value" data-astro-cid-fopwt6yx>STT · LLM · TTS</span></div> <div class="cv-row" data-astro-cid-fopwt6yx><span class="cv-row__label" data-astro-cid-fopwt6yx><span class="cv-check" data-astro-cid-fopwt6yx></span>Conversation went where it should</span></div> <div class="cv-row" data-astro-cid-fopwt6yx><span class="cv-row__label" data-astro-cid-fopwt6yx><span class="cv-check" data-astro-cid-fopwt6yx></span>Data landed in the client's CRM</span></div> </div> </div> </div></div> </div> </div> <div class="post-card__body"> <span class="post-card__badge"><svg aria-hidden="true" viewBox="0 0 12 11" width="16" height="14.7" shape-rendering="crispEdges" focusable="false"> <g fill="#392868"><rect x="4" y="0" width="4" height="1"></rect><rect x="3" y="1" width="1" height="1"></rect><rect x="8" y="1" width="1" height="1"></rect></g><g fill="#FFD43B"><rect x="4" y="1" width="4" height="1"></rect><rect x="5" y="2" width="4" height="1"></rect><rect x="2" y="3" width="1" height="1"></rect><rect x="5" y="3" width="2" height="1"></rect><rect x="9" y="3" width="1" height="1"></rect><rect x="1" y="4" width="3" height="1"></rect><rect x="5" y="4" width="2" height="1"></rect><rect x="9" y="4" width="1" height="1"></rect><rect x="1" y="5" width="2" height="1"></rect><rect x="6" y="5" width="4" height="1"></rect><rect x="1" y="6" width="1" height="1"></rect><rect x="7" y="6" width="3" height="1"></rect><rect x="5" y="7" width="2" height="1"></rect><rect x="4" y="8" width="3" height="1"></rect></g><g fill="#BCB8D1"><rect x="3" y="2" width="2" height="1"></rect><rect x="3" y="3" width="2" height="1"></rect><rect x="4" y="4" width="1" height="1"></rect><rect x="5" y="5" width="1" height="1"></rect><rect x="6" y="6" width="1" height="1"></rect><rect x="7" y="7" width="3" height="1"></rect></g><g fill="#0B0A14"><rect x="7" y="3" width="1" height="1"></rect><rect x="7" y="4" width="2" height="1"></rect></g><g fill="#F7F5FF"><rect x="8" y="3" width="1" height="1"></rect></g><g fill="#E0A81E"><rect x="3" y="5" width="2" height="1"></rect><rect x="2" y="6" width="4" height="1"></rect><rect x="1" y="7" width="4" height="1"></rect><rect x="2" y="8" width="2" height="1"></rect><rect x="7" y="8" width="2" height="1"></rect><rect x="3" y="9" width="5" height="1"></rect></g><g fill="#FF9F43"><rect x="10" y="5" width="2" height="1"></rect><rect x="10" y="6" width="1" height="1"></rect><rect x="4" y="10" width="1" height="1"></rect><rect x="6" y="10" width="1" height="1"></rect></g><g fill="#E4E1F0"><rect x="10" y="7" width="1" height="1"></rect></g> </svg> Interactive</span> <h3 class="post-card__title"><span data-astro-transition-scope="astro-ctw6tq44-6" class="title-underline">How Do You Test a Phone Call?</span></h3> <p class="post-card__excerpt">How Canary checks our voice service with a real phone call every hour.</p> <div class="post-card__meta meta"> <time datetime="2026-09-13T00:00:00.000Z"> Sep 13, 2026 </time> <span>By Mohammed Alshamrani</span> <span>2 min read</span> </div> </div> </a></li><li class="reveal"><a href="/blog/2026-08-16-kudos-to-kidus-how-my-mornings-plan-themselves/" class="post-card"> <div class="post-card__cover-frame"> <div data-astro-transition-scope="astro-jq7fwr54-14" class="post-cover post-card__cover" style="--cover-tint: linear-gradient(#e6c1a9, #8c5f4c)" aria-hidden="true">  <img src="/blog/_astro/backdrop.Cqqykgcl_ZpV09o.webp" srcset="/blog/_astro/backdrop.Cqqykgcl_Z2iwbqN.webp 480w, /blog/_astro/backdrop.Cqqykgcl_Z2ovso7.webp 800w, /blog/_astro/backdrop.Cqqykgcl_ZAumlz.webp 1200w, /blog/_astro/backdrop.Cqqykgcl_ZpV09o.webp 1600w" alt sizes="(min-width: 64rem) 27rem, (min-width: 48rem) 50vw, 100vw" loading="lazy" fetchpriority="auto" decoding="async" width="1600" height="1000" class="post-cover__backdrop"> <div class="post-cover__scene"><div class="cv-stage"> <svg class="cv-link" style="left: 0; top: 0; width: 52em; height: 32em" viewBox="0 0 520 320" preserveAspectRatio="none"> <path d="M184 48 C214 48 214 160 244 160"></path><path d="M184 101 C214 101 214 160 244 160"></path><path d="M184 154 C214 154 214 160 244 160"></path><path d="M184 206.99999999999997 C214 206.99999999999997 214 160 244 160"></path><path d="M184 260 C214 260 214 160 244 160"></path> </svg> <div class="cv-abs cv-chip cv-shadow" style="left: 2em; top: 3.4em; width: 16.4em"> <span class="cv-icon" style="--icon: #5e6ad2">L</span> Linear </div><div class="cv-abs cv-chip cv-shadow" style="left: 2em; top: 8.7em; width: 16.4em"> <span class="cv-icon" style="--icon: #4a154b">S</span> Slack </div><div class="cv-abs cv-chip cv-shadow" style="left: 2em; top: 14em; width: 16.4em"> <span class="cv-icon" style="--icon: #24292f">G</span> GitHub </div><div class="cv-abs cv-chip cv-shadow" style="left: 2em; top: 19.299999999999997em; width: 16.4em"> <span class="cv-icon" style="--icon: #1a73e8">31</span> Google Calendar </div><div class="cv-abs cv-chip cv-shadow" style="left: 2em; top: 24.599999999999998em; width: 16.4em"> <span class="cv-icon" style="--icon: #ea4335">M</span> Gmail </div> <div class="cv-abs cv-card cv-shadow" style="left: 24.4em; top: 6.8em; width: 25.6em"> <div class="cv-card__inner"> <div class="cv-card__title"><span class="cv-mono">/kickoff</span></div> <div class="cv-row"><span class="cv-row__label"><span class="cv-check"></span>What do I need to do today?</span></div><div class="cv-row"><span class="cv-row__label"><span class="cv-check"></span>What should I start with?</span></div><div class="cv-row"><span class="cv-row__label"><span class="cv-check"></span>Am I blocking anyone?</span></div><div class="cv-row"><span class="cv-row__label"><span class="cv-check"></span>Messages to answer ASAP</span></div> <div class="cv-row"><span>Sent to</span><span class="cv-row__value">Super Productivity</span></div> </div> </div> </div></div> </div> </div> <div class="post-card__body">  <h3 class="post-card__title"><span data-astro-transition-scope="astro-ctw6tq44-7" class="title-underline">Kudos to Kidus: How My Mornings Plan Themselves</span></h3> <p class="post-card__excerpt">How a daily kickoff pulls together tasks, messages, and meetings.</p> <div class="post-card__meta meta"> <time datetime="2026-08-16T00:00:00.000Z"> Aug 16, 2026 </time> <span>By Fatma Moanes</span> <span>1 min read</span> </div> </div> </a></li><li class="reveal"><a href="/blog/2026-08-16-the-blessings-of-working-at-sarj/" class="post-card"> <div class="post-card__cover-frame"> <div data-astro-transition-scope="astro-jq7fwr54-15" class="post-cover post-card__cover" style="--cover-tint: linear-gradient(#bba666, #8c832d)" aria-hidden="true">  <img src="/blog/_astro/backdrop.TOFLH8MC_Z205iUy.webp" srcset="/blog/_astro/backdrop.TOFLH8MC_qtgoD.webp 480w, /blog/_astro/backdrop.TOFLH8MC_ktYrk.webp 800w, /blog/_astro/backdrop.TOFLH8MC_Z2aDF7J.webp 1200w, /blog/_astro/backdrop.TOFLH8MC_Z205iUy.webp 1600w" alt sizes="(min-width: 64rem) 27rem, (min-width: 48rem) 50vw, 100vw" loading="lazy" fetchpriority="auto" decoding="async" width="1600" height="1000" class="post-cover__backdrop"> <div class="post-cover__scene"><div class="cv-stage" data-astro-cid-74vwxr7w> <div class="cv-abs cv-message cv-shadow" style="left: 7em; top: 9.5em; width: 24em" data-astro-cid-74vwxr7w> <span class="cv-message__when" data-astro-cid-74vwxr7w>Sunday morning</span> <p class="cv-message__text" data-astro-cid-74vwxr7w>How was your weekend?</p> </div> <div class="cv-abs cv-card cv-shadow" style="left: 16em; top: 16.5em; width: 31em" data-astro-cid-74vwxr7w> <div class="cv-card__inner" data-astro-cid-74vwxr7w> <div class="cv-card__title" data-astro-cid-74vwxr7w>10 countries, one language</div> <div class="cv-values" data-astro-cid-74vwxr7w><span class="cv-tag" data-astro-cid-74vwxr7w>Proactive</span><span class="cv-tag" data-astro-cid-74vwxr7w>Humble</span><span class="cv-tag" data-astro-cid-74vwxr7w>Respectful</span><span class="cv-tag" data-astro-cid-74vwxr7w>Accountable</span><span class="cv-tag" data-astro-cid-74vwxr7w>Flexible</span></div> </div> </div> </div></div> </div> </div> <div class="post-card__body">  <h3 class="post-card__title"><span data-astro-transition-scope="astro-ctw6tq44-8" class="title-underline">The Blessings of working at Sarj</span></h3> <p class="post-card__excerpt">On trust, flexibility, and working across ten countries.</p> <div class="post-card__meta meta"> <time datetime="2026-08-16T00:00:00.000Z"> Aug 16, 2026 </time> <span>By Fatma Moanes</span> <span>2 min read</span> </div> </div> </a></li><li class="reveal"><a href="/blog/vim-fu/" class="post-card"> <div class="post-card__cover-frame"> <div data-astro-transition-scope="astro-jq7fwr54-16" class="post-cover post-card__cover" style="--cover-tint: linear-gradient(#244555, #152828)" aria-hidden="true">  <img src="/blog/_astro/backdrop.CPRSYOUl_GSu9i.webp" srcset="/blog/_astro/backdrop.CPRSYOUl_Z8dEd8.webp 480w, /blog/_astro/backdrop.CPRSYOUl_ZecVar.webp 800w, /blog/_astro/backdrop.CPRSYOUl_wk7W7.webp 1200w, /blog/_astro/backdrop.CPRSYOUl_GSu9i.webp 1600w" alt sizes="(min-width: 64rem) 27rem, (min-width: 48rem) 50vw, 100vw" loading="lazy" fetchpriority="auto" decoding="async" width="1600" height="1000" class="post-cover__backdrop"> <div class="post-cover__scene"><div class="cv-stage" data-astro-cid-hhrrew37> <div class="cv-abs cv-term cv-shadow" style="left: 8em; top: 5.4em; width: 36em" data-astro-cid-hhrrew37> <div class="cv-term__bar" data-astro-cid-hhrrew37><span data-astro-cid-hhrrew37></span><span data-astro-cid-hhrrew37></span><span data-astro-cid-hhrrew37></span></div> <div class="cv-term__body cv-mono" data-astro-cid-hhrrew37> <p data-astro-cid-hhrrew37><span class="cv-dim" data-astro-cid-hhrrew37>~/platform $</span> codex</p> <p data-astro-cid-hhrrew37><span class="cv-accent" data-astro-cid-hhrrew37>&gt;</span> build me an Arabic Voice AI platform!</p> <p class="cv-dim" data-astro-cid-hhrrew37>● git commit</p> <p data-astro-cid-hhrrew37><span class="cv-bad" data-astro-cid-hhrrew37>✗</span> SARJ109 <span class="cv-dim" data-astro-cid-hhrrew37>prefer-uuidv7-default</span></p> <p data-astro-cid-hhrrew37><span class="cv-bad" data-astro-cid-hhrrew37>✗</span> SARJ023 <span class="cv-dim" data-astro-cid-hhrrew37>stepdown</span></p> <p class="cv-dim" data-astro-cid-hhrrew37>● agent fixing violations</p> <p data-astro-cid-hhrrew37><span class="cv-ok" data-astro-cid-hhrrew37>✓</span> Standards passed</p> </div> <div class="cv-term__status cv-mono" data-astro-cid-hhrrew37><span data-astro-cid-hhrrew37>:wq</span><span class="cv-cursor" data-astro-cid-hhrrew37></span><span class="cv-term__mode" data-astro-cid-hhrrew37>NORMAL</span></div> </div> </div></div> </div> </div> <div class="post-card__body">  <h3 class="post-card__title"><span data-astro-transition-scope="astro-ctw6tq44-9" class="title-underline">Vim-Fu</span></h3> <p class="post-card__excerpt">Does anyone &quot;write&quot; code anymore?</p> <div class="post-card__meta meta"> <time datetime="2026-08-10T19:00:00.000Z"> Aug 10, 2026 </time> <span>By Nasr Maswood</span> <span>2 min read</span> </div> </div> </a></li> </ul> </div> </div> </section></main> <footer class="site-footer"> <div class="band"> <div class="frame frame--padded site-footer__grid"> <div> <img class="site-brand__logo" src="/blog/logo.svg" alt="Sarj AI" width="50" height="28" decoding="async"> </div> <div class="site-footer__columns"> <div> <p class="eyebrow">Blog</p> <ul> <li><a href="/blog/rss.xml">RSS feed</a></li> <li><a href="/blog/admin/">Editor sign-in</a></li> </ul> </div> <div> <p class="eyebrow">Sarj</p> <ul> <li><a href="https://sarj.ai/book-a-demo">Book a demo</a></li> <li><a href="https://github.com/sarj-ai" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/company/sarj-ai" target="_blank" rel="noopener noreferrer">LinkedIn</a></li> </ul> </div> </div> </div> </div> <div class="band"> <div class="frame frame--padded site-footer__base"> <p class="meta">© 2026 Sarj AI</p> <a class="meta back-to-top" href="#main-content">Back to top ↑</a> </div> </div> <div class="site-footer__horizon" aria-hidden="true"></div> </footer> <script>
+  (() => {
+    window.__sarjThemeLifecycleController?.abort();
+    window.__sarjLayoutController?.abort();
+    const lifecycle = new AbortController();
+    window.__sarjThemeLifecycleController = lifecycle;
+
+    function init() {
+      window.__sarjLayoutController?.abort();
+      const controller = new AbortController();
+      window.__sarjLayoutController = controller;
+      preloadTheme();
+      for (const [index, element] of document.querySelectorAll(".animate").entries()) {
+        element.style.setProperty("--stagger", index);
+      }
+      const toggle = document.getElementById("theme-toggle");
+      if (toggle) {
+        toggle.hidden = false;
+        toggle.onclick = null;
+        toggle.addEventListener("click", () => {
+          const dark = !document.documentElement.classList.contains("dark");
+          const selected = dark ? "dark" : "light";
+          window.__sarjThemePreference = selected;
+          try {
+            window.localStorage.setItem("theme", selected);
+          } catch {
+            // The current tab still remembers the choice when browser storage is unavailable.
+          }
+          toggleTheme(dark);
+        }, { signal: controller.signal });
+      }
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+        if (readThemePreference() === "system") toggleTheme(event.matches);
+      }, { signal: controller.signal });
+      window.addEventListener("storage", (event) => {
+        if (event.key !== "theme" && event.key !== null) return;
+        window.__sarjThemePreference = event.newValue === "dark" || event.newValue === "light" ? event.newValue : "system";
+        preloadTheme();
+      }, { signal: controller.signal });
+    }
+
+    document.addEventListener("astro:before-swap", () => {
+      window.__sarjLayoutController?.abort();
+    }, { signal: lifecycle.signal });
+    document.addEventListener("astro:after-swap", init, { signal: lifecycle.signal });
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init, { once: true, signal: lifecycle.signal });
+    } else {
+      init();
+    }
+  })();
+</script> </body> </html>

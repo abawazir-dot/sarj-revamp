@@ -1,0 +1,10 @@
+{
+	"name": "Sarj Blog",
+	"short_name": "Sarj Blog",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#465be8",
+	"icons": [],
+	"start_url": "/blog/",
+	"scope": "/blog/"
+}

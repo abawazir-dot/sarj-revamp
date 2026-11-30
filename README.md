@@ -8,6 +8,7 @@ rebuild can be planned against what exists today.
 
 | Path | What it is |
 |---|---|
+| [`legacy-site/`](legacy-site) | **Runnable static mirror of the current sarj.ai** (HTML, JS, CSS, fonts, images): `node legacy-site/serve.mjs` |
 | [`docs/01-platform-map.md`](docs/01-platform-map.md) | Every public property, URL, nav structure and external service |
 | [`docs/02-marketing-site.md`](docs/02-marketing-site.md) | sarj.ai page by page: sections, copy, CTAs, forms (EN + AR) |
 | [`docs/03-products-and-capabilities.md`](docs/03-products-and-capabilities.md) | Product catalog: what Sarj claims and what the API actually exposes |

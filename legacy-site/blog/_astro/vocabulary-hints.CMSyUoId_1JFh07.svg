@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="604.8pt" height="177.12pt" viewBox="0 0 604.8 177.12" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<title>Rare-word recovery · 230 targeted terms</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>SARJ AI</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 177.12
+L 604.8 177.12
+L 604.8 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 127.156803 133.795697
+L 601.79976 133.795697
+L 601.79976 3.00024
+L 127.156803 3.00024
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 127.156803 133.795697
+L 127.156803 3.00024
+" clip-path="url(#p8ac5b72d23)" style="fill: none; stroke: #e8ece9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263a32" x="127.156803" y="150.153979" transform="rotate(-0 127.156803 150.153979)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 230.340054 133.795697
+L 230.340054 3.00024
+" clip-path="url(#p8ac5b72d23)" style="fill: none; stroke: #e8ece9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263a32" x="230.340054" y="150.153979" transform="rotate(-0 230.340054 150.153979)">50</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 333.523306 133.795697
+L 333.523306 3.00024
+" clip-path="url(#p8ac5b72d23)" style="fill: none; stroke: #e8ece9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263a32" x="333.523306" y="150.153979" transform="rotate(-0 333.523306 150.153979)">100</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 436.706557 133.795697
+L 436.706557 3.00024
+" clip-path="url(#p8ac5b72d23)" style="fill: none; stroke: #e8ece9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263a32" x="436.706557" y="150.153979" transform="rotate(-0 436.706557 150.153979)">150</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 539.889809 133.795697
+L 539.889809 3.00024
+" clip-path="url(#p8ac5b72d23)" style="fill: none; stroke: #e8ece9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263a32" x="539.889809" y="150.153979" transform="rotate(-0 539.889809 150.153979)">200</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #51655c" x="364.478281" y="172.040073" transform="rotate(-0 364.478281 172.040073)">Terms recovered out of 230 · higher is better</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #263a32" x="119.156803" y="27.193536" transform="rotate(-0 119.156803 27.193536)">No list</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #263a32" x="119.156803" y="72.577109" transform="rotate(-0 119.156803 72.577109)">List without the word</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13"/>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #263a32" x="119.156803" y="117.960682" transform="rotate(-0 119.156803 117.960682)">List with the word</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 127.156803 8.945488
+L 184.939423 8.945488
+L 184.939423 37.083303
+L 127.156803 37.083303
+z
+" clip-path="url(#p8ac5b72d23)" style="fill: #9aaea6"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 127.156803 54.329061
+L 232.403719 54.329061
+L 232.403719 82.466876
+L 127.156803 82.466876
+z
+" clip-path="url(#p8ac5b72d23)" style="fill: #9aaea6"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 127.156803 99.712634
+L 376.860271 99.712634
+L 376.860271 127.850449
+L 127.156803 127.850449
+z
+" clip-path="url(#p8ac5b72d23)" style="fill: #0f6b5c"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #173b2f" x="190.635139" y="26.049708" transform="rotate(-0 190.635139 26.049708)">28</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #173b2f" x="238.099435" y="71.433281" transform="rotate(-0 238.099435 71.433281)">51</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #173b2f" x="382.555987" y="116.816854" transform="rotate(-0 382.555987 116.816854)">121</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8ac5b72d23">
+   <rect x="127.156803" y="3.00024" width="474.642957" height="130.795457"/>
+  </clipPath>
+ </defs>
+</svg>

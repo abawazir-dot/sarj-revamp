@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /legal/
+
+Sitemap: https://sarj.ai/sitemap.xml
+Sitemap: https://sarj.ai/information-desk/sitemap-index.xml
+Sitemap: https://sarj.ai/journal/sitemap.xml

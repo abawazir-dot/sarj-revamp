@@ -1,0 +1,30 @@
+## https://sarj.ai/
+Q: How well does Sarj AI understand regional Arabic dialects?
+A: Sarj AI is natively trained on regional Arabic datasets - it is not an English model translated on the fly. It understands localized accents and dialects (including Najdi, Hijazi, Gulf, Egyptian, and Levantine) as well as Modern Standard Arabic (MSA).
+Q: Can Sarj handle natural interruptions during voice calls?
+A: Yes. Sarj streams audio continuously instead of waiting for a turn to end, so a caller can cut in mid-sentence. The agent stops speaking, re-listens, and picks up the new intent without losing the thread of the conversation.
+Q: Where is customer data stored, and is Sarj compliant with local GCC regulations?
+A: All data stays in-region. Sarj runs on sovereign cloud infrastructure inside the GCC and is deployed to meet SDAIA, NCA, and SAMA requirements, with on-premise deployment available wherever residency rules demand it.
+Q: Does Sarj train its public models on our proprietary enterprise data?
+A: No. Enterprise data is isolated to your own tenant and is never used to train shared or public models. Any fine-tuning happens on a private model that only your organization can reach.
+Q: What happens if Sarj encounters a request it cannot resolve?
+A: It hands off. Sarj escalates to a human agent with the full transcript, the entities it has already extracted, and its own confidence score attached, so the conversation continues where it left off instead of restarting.
+Q: What is Sarj’s response latency for live voice calls?
+A: Sub-second. Recognition, reasoning, and speech synthesis run in-region on a single streaming pipeline, which keeps end-to-end response times inside the window where a caller still reads the exchange as a normal conversation.
+Q: Can Sarj handle natural interruptions during voice calls?
+A: Yes. Sarj streams audio continuously instead of waiting for a turn to end, so a caller can cut in mid-sentence. The agent stops speaking, re-listens, and picks up the new intent without losing the thread of the conversation.
+## https://sarj.ai/ar
+Q: ما مدى فهم Sarj AI للهجات العربية المحلية؟
+A: تدربت Sarj AI أصلا على بيانات عربية إقليمية، وليست نموذجا إنجليزيا يترجم أثناء التشغيل. تفهم لهجات محلية مثل النجدية والحجازية والخليجية والمصرية والشامية إضافة إلى العربية الفصحى.
+Q: هل تتعامل Sarj مع المقاطعات الطبيعية أثناء المكالمات؟
+A: نعم. تبث Sarj الصوت باستمرار بدلا من انتظار انتهاء الدور، لذلك يمكن للمتصل المقاطعة في منتصف الجملة. يتوقف الوكيل، يستمع من جديد، ثم يتابع النية الجديدة دون فقدان سياق المحادثة.
+Q: أين تخزن بيانات العملاء؟ وهل تلتزم Sarj بالأنظمة المحلية في الخليج؟
+A: تبقى البيانات داخل المنطقة. تعمل Sarj على بنية سحابية سيادية داخل الخليج، وتجهز للامتثال لمتطلبات SDAIA و NCA و SAMA، مع إمكانية النشر داخل بيئة العميل عند الحاجة.
+Q: هل تستخدم Sarj بيانات المؤسسة الخاصة لتدريب نماذج عامة؟
+A: لا. بيانات المؤسسة معزولة داخل بيئة العميل ولا تستخدم أبدا لتدريب نماذج مشتركة أو عامة. أي تحسين أو مواءمة يحدث على نموذج خاص لا تصل إليه إلا مؤسستك.
+Q: ماذا يحدث إذا واجهت Sarj طلبا لا يمكنها حله؟
+A: تقوم Sarj بالتصعيد إلى موظف بشري مع كامل نص المحادثة والكيانات المستخرجة ودرجة الثقة، حتى تستمر المحادثة من مكانها بدلا من البدء من جديد.
+Q: ما زمن استجابة Sarj في المكالمات الصوتية المباشرة؟
+A: زمن الاستجابة أقل من ثانية. تعمل طبقات التعرف والاستدلال وتوليد الصوت داخل المنطقة عبر مسار بث واحد يحافظ على إحساس المحادثة الطبيعية.
+Q: هل تتعامل Sarj مع المقاطعات الطبيعية أثناء المكالمات؟
+A: نعم. تبث Sarj الصوت باستمرار بدلا من انتظار انتهاء الدور، لذلك يمكن للمتصل المقاطعة في منتصف الجملة ثم تتابع Sarj من السياق الجديد.

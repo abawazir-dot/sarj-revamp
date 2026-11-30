@@ -1,0 +1,31 @@
+# Sarj.ai
+
+> Voice AI platform — build production AI-powered phone calls
+
+> ## Agent Instructions
+> Use OpenAPI for fields and errors; the Python guide and PyPI for SDK capabilities and availability. Scenario IDs are dashboard UUIDs. Bound polling; reports may stay null. Reconcile ambiguous call creation before retrying. Docs MCP reads docs and accepts feedback; API MCP performs authenticated call actions.
+
+- [Sarj.ai Developer API](https://platform-docs.sarj.ai/index.md): REST API and MCP server for outbound voice calls.
+- [Getting Started](https://platform-docs.sarj.ai/getting-started.md): REST quickstart — API key, health check, first call.
+- [Python SDK](https://platform-docs.sarj.ai/python-sdk.md): Typed Python client with sync and async methods.
+- [MCP Server](https://platform-docs.sarj.ai/mcp-server.md): Expose the Sarj.ai API as MCP tools for AI agents.
+- [AI SDK](https://platform-docs.sarj.ai/integrations/ai-sdk.md): Use Sarj call-read tools in server-side AI SDK applications.
+- [Webhooks](https://platform-docs.sarj.ai/webhooks.md): Receive, authenticate, and durably process call outcomes.
+- [API overview](https://platform-docs.sarj.ai/api-reference/overview.md): Base URL, authentication, and errors.
+- [Check health](https://platform-docs.sarj.ai/api-reference/system/health-check.md): No authentication required.
+- [Create a call](https://platform-docs.sarj.ai/api-reference/calls/place-an-outbound-sarjai-voice-call.md): Start or schedule an outbound call.
+- [Cancel a pending call](https://platform-docs.sarj.ai/api-reference/calls/cancel-a-pending-scheduled-sarjai-call.md): Cancel a scheduled call or retry, or a queued call that dispatch has not claimed.
+- [Reschedule a call](https://platform-docs.sarj.ai/api-reference/calls/move-a-pending-scheduled-sarjai-call-to-a-new-time.md): Move a pending call to a new dial time.
+- [Get a call](https://platform-docs.sarj.ai/api-reference/calls/fetch-sarjai-voice-call-details-by-call_id.md): Get a call's details and latest outcome.
+- [Get a recording](https://platform-docs.sarj.ai/api-reference/calls/redirect-to-a-fresh-download-url-for-a-sarjai-call-recording.md): Redirect to a fresh recording download. API keys take precedence; invalid keys never fall back to tokens.
+- [Create a retry policy](https://platform-docs.sarj.ai/api-reference/schedule-configs/create-a-sarjai-schedule-config-retry-policy-for-outbound-calls.md): Create a reusable dial-retry policy. This API is create-only.
+- [Receive a call outcome](https://platform-docs.sarj.ai/api-reference/webhooks/receive-a-call-outcome.md): Sent to your webhook URL, not a Sarj API endpoint. Use its optional configured credential, not your API key. Persist and deduplicate by `call_id`, then acknowledge within 5 seconds. `complete` includes voicemail; inspect `payload.call_data.status` for its outcome.
+- [Speech-to-Text](https://platform-docs.sarj.ai/speech-to-text.md): Transcribe Arabic, English, and mixed-language calls with Sarj STT v2. Stream live audio, guide the spelling of names, or transcribe a recording.
+- [Text-to-Speech](https://platform-docs.sarj.ai/text-to-speech.md): Hear Sarj voices in Saudi Najdi and English, clone a voice from your own recording, and generate or stream speech.
+
+## OpenAPI Specs
+
+- [openapi](/api-reference/openapi.json)
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

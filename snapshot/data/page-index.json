@@ -1,0 +1,237 @@
+[
+ [
+  "ar",
+  "Sarj AI — منصة أتمتة الذكاء الاصطناعي للمؤسسات",
+  "https://sarj.ai/ar"
+ ],
+ [
+  "ar__book-a-demo",
+  "تحدث مع فريقنا — Sarj AI",
+  "https://sarj.ai/ar/book-a-demo"
+ ],
+ [
+  "ar__contact",
+  "تواصل مع Sarj AI",
+  "https://sarj.ai/ar/contact"
+ ],
+ [
+  "ar__privacy-request",
+  "طلب متعلق بالخصوصية — Sarj AI",
+  "https://sarj.ai/ar/privacy-request"
+ ],
+ [
+  "ar__privacy",
+  "Privacy Policy",
+  "https://sarj.ai/ar/privacy"
+ ],
+ [
+  "ar__terms",
+  "Terms of Service",
+  "https://sarj.ai/ar/terms"
+ ],
+ [
+  "blog",
+  "Articles | Sarj AI Blog",
+  "https://sarj.ai/blog/"
+ ],
+ [
+  "blog__2026-08-16-kudos-to-kidus-how-my-mornings-plan-themselves",
+  "Kudos to Kidus: How My Mornings Plan Themselves | Sarj AI Blog",
+  "https://sarj.ai/blog/2026-08-16-kudos-to-kidus-how-my-mornings-plan-themselves/"
+ ],
+ [
+  "blog__2026-08-16-the-blessings-of-working-at-sarj",
+  "The Blessings of working at Sarj | Sarj AI Blog",
+  "https://sarj.ai/blog/2026-08-16-the-blessings-of-working-at-sarj/"
+ ],
+ [
+  "blog__2026-09-13-how-do-you-test-a-phone-call-interactive",
+  "How Do You Test a Phone Call? | Sarj AI Blog",
+  "https://sarj.ai/blog/2026-09-13-how-do-you-test-a-phone-call-interactive/"
+ ],
+ [
+  "blog__2026-11-12-engineering-at-sarj",
+  "A Day in the Life of an Engineer at Sarj | Sarj AI Blog",
+  "https://sarj.ai/blog/2026-11-12-engineering-at-sarj/"
+ ],
+ [
+  "blog__2026-11-13-how-we-build-the-sarj-mobile-sdk",
+  "How we build the Sarj mobile SDK | Sarj AI Blog",
+  "https://sarj.ai/blog/2026-11-13-how-we-build-the-sarj-mobile-sdk/"
+ ],
+ [
+  "blog__sarj-speech-models",
+  "SARJ Speech Models: Built for Voice Agents | Sarj AI Blog",
+  "https://sarj.ai/blog/sarj-speech-models/"
+ ],
+ [
+  "blog__the-art-of-inferencing",
+  "The Art of Inferencing | Sarj AI Blog",
+  "https://sarj.ai/blog/the-art-of-inferencing/"
+ ],
+ [
+  "blog__vim-fu",
+  "Vim-Fu | Sarj AI Blog",
+  "https://sarj.ai/blog/vim-fu/"
+ ],
+ [
+  "book-a-demo",
+  "Talk to a Human — Sarj AI",
+  "https://sarj.ai/book-a-demo"
+ ],
+ [
+  "contact",
+  "Contact Sarj AI",
+  "https://sarj.ai/contact"
+ ],
+ [
+  "docs__index",
+  "Sarj.ai Developer API - Sarj.ai",
+  "https://platform-docs.sarj.ai"
+ ],
+ [
+  "docs__api-reference__calls__cancel-a-pending-scheduled-sarjai-call",
+  "Cancel a pending call - Sarj.ai",
+  "https://platform-docs.sarj.ai/api-reference/calls/cancel-a-pending-scheduled-sarjai-call"
+ ],
+ [
+  "docs__api-reference__calls__fetch-sarjai-voice-call-details-by-call_id",
+  "Get a call - Sarj.ai",
+  "https://platform-docs.sarj.ai/api-reference/calls/fetch-sarjai-voice-call-details-by-call_id"
+ ],
+ [
+  "docs__api-reference__calls__move-a-pending-scheduled-sarjai-call-to-a-new-time",
+  "Reschedule a call - Sarj.ai",
+  "https://platform-docs.sarj.ai/api-reference/calls/move-a-pending-scheduled-sarjai-call-to-a-new-time"
+ ],
+ [
+  "docs__api-reference__calls__place-an-outbound-sarjai-voice-call",
+  "Create a call - Sarj.ai",
+  "https://platform-docs.sarj.ai/api-reference/calls/place-an-outbound-sarjai-voice-call"
+ ],
+ [
+  "docs__api-reference__calls__redirect-to-a-fresh-download-url-for-a-sarjai-call-recording",
+  "Get a recording - Sarj.ai",
+  "https://platform-docs.sarj.ai/api-reference/calls/redirect-to-a-fresh-download-url-for-a-sarjai-call-recording"
+ ],
+ [
+  "docs__api-reference__overview",
+  "API overview - Sarj.ai",
+  "https://platform-docs.sarj.ai/api-reference/overview"
+ ],
+ [
+  "docs__api-reference__schedule-configs__create-a-sarjai-schedule-config-retry-policy-for-outbound-calls",
+  "Create a retry policy - Sarj.ai",
+  "https://platform-docs.sarj.ai/api-reference/schedule-configs/create-a-sarjai-schedule-config-retry-policy-for-outbound-calls"
+ ],
+ [
+  "docs__api-reference__system__health-check",
+  "Check health - Sarj.ai",
+  "https://platform-docs.sarj.ai/api-reference/system/health-check"
+ ],
+ [
+  "docs__api-reference__webhooks__receive-a-call-outcome",
+  "Receive a call outcome - Sarj.ai",
+  "https://platform-docs.sarj.ai/api-reference/webhooks/receive-a-call-outcome"
+ ],
+ [
+  "docs__getting-started",
+  "Getting Started - Sarj.ai",
+  "https://platform-docs.sarj.ai/getting-started"
+ ],
+ [
+  "docs__integrations__ai-sdk",
+  "AI SDK - Sarj.ai",
+  "https://platform-docs.sarj.ai/integrations/ai-sdk"
+ ],
+ [
+  "docs__mcp-server",
+  "MCP Server - Sarj.ai",
+  "https://platform-docs.sarj.ai/mcp-server"
+ ],
+ [
+  "docs__python-sdk",
+  "Python SDK - Sarj.ai",
+  "https://platform-docs.sarj.ai/python-sdk"
+ ],
+ [
+  "docs__speech-to-text",
+  "Speech-to-Text - Sarj.ai",
+  "https://platform-docs.sarj.ai/speech-to-text"
+ ],
+ [
+  "docs__text-to-speech",
+  "Text-to-Speech - Sarj.ai",
+  "https://platform-docs.sarj.ai/text-to-speech"
+ ],
+ [
+  "docs__webhooks",
+  "Webhooks - Sarj.ai",
+  "https://platform-docs.sarj.ai/webhooks"
+ ],
+ [
+  "index",
+  "Sarj AI — Enterprise AI Automation Platform",
+  "https://sarj.ai/"
+ ],
+ [
+  "information-desk",
+  "Articles | Sarj Information Desk",
+  "https://sarj.ai/information-desk/"
+ ],
+ [
+  "information-desk__2026-09-18-from-conversation-to-action-how-ai-agents-automate-business-workflows",
+  "From Conversation to Action: How AI Agents Automate Business Workflows | Sarj Information Desk",
+  "https://sarj.ai/information-desk/2026-09-18-from-conversation-to-action-how-ai-agents-automate-business-workflows/"
+ ],
+ [
+  "information-desk__2026-09-18-how-saudi-insurance-companies-can-use-voice-ai-to-improve-customer-service",
+  "How Saudi Insurance Companies Can Use Voice AI to Improve Customer Service | Sarj Information Desk",
+  "https://sarj.ai/information-desk/2026-09-18-how-saudi-insurance-companies-can-use-voice-ai-to-improve-customer-service/"
+ ],
+ [
+  "information-desk__2026-09-18-how-voice-ai-is-helping-saudi-banks-transform-customer-experience",
+  "How Voice AI Is Helping Saudi Banks Transform Customer Experience | Sarj Information Desk",
+  "https://sarj.ai/information-desk/2026-09-18-how-voice-ai-is-helping-saudi-banks-transform-customer-experience/"
+ ],
+ [
+  "information-desk__2026-09-18-how-voice-ai-is-improving-patient-communication-in-saudi-healthcare",
+  "How Voice AI Is Improving Patient Communication in Saudi Healthcare | Sarj Information Desk",
+  "https://sarj.ai/information-desk/2026-09-18-how-voice-ai-is-improving-patient-communication-in-saudi-healthcare/"
+ ],
+ [
+  "journal",
+  "Sarj content hub",
+  "https://sarj.ai/journal"
+ ],
+ [
+  "journal__arabic-conversational-ai-handle-inbound-outbound-calls",
+  "Best Arabic Conversational AI for Inbound & Outbound Calls: Top 6 Compared (2026)",
+  "https://sarj.ai/journal/arabic-conversational-ai-handle-inbound-outbound-calls"
+ ],
+ [
+  "journal__best-enterprise-ai-saudi-financial-institutions",
+  "Best Enterprise AI Platforms for Financial Institutions in Saudi Arabia (2026): 8 Compared",
+  "https://sarj.ai/journal/best-enterprise-ai-saudi-financial-institutions"
+ ],
+ [
+  "journal__best-voice-ai-agents-saudi-dialect",
+  "Best Voice AI Agents for Saudi Dialects (2026): 6 Compared",
+  "https://sarj.ai/journal/best-voice-ai-agents-saudi-dialect"
+ ],
+ [
+  "privacy-request",
+  "Privacy Request — Sarj AI",
+  "https://sarj.ai/privacy-request"
+ ],
+ [
+  "privacy",
+  "Privacy Policy",
+  "https://sarj.ai/privacy"
+ ],
+ [
+  "terms",
+  "Terms of Service",
+  "https://sarj.ai/terms"
+ ]
+]

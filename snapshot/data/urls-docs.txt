@@ -1,0 +1,17 @@
+https://platform-docs.sarj.ai/api-reference/calls/cancel-a-pending-scheduled-sarjai-call
+https://platform-docs.sarj.ai/api-reference/calls/fetch-sarjai-voice-call-details-by-call_id
+https://platform-docs.sarj.ai/api-reference/calls/move-a-pending-scheduled-sarjai-call-to-a-new-time
+https://platform-docs.sarj.ai/api-reference/calls/place-an-outbound-sarjai-voice-call
+https://platform-docs.sarj.ai/api-reference/calls/redirect-to-a-fresh-download-url-for-a-sarjai-call-recording
+https://platform-docs.sarj.ai/api-reference/overview
+https://platform-docs.sarj.ai/api-reference/schedule-configs/create-a-sarjai-schedule-config-retry-policy-for-outbound-calls
+https://platform-docs.sarj.ai/api-reference/system/health-check
+https://platform-docs.sarj.ai/api-reference/webhooks/receive-a-call-outcome
+https://platform-docs.sarj.ai/getting-started
+https://platform-docs.sarj.ai
+https://platform-docs.sarj.ai/integrations/ai-sdk
+https://platform-docs.sarj.ai/mcp-server
+https://platform-docs.sarj.ai/python-sdk
+https://platform-docs.sarj.ai/speech-to-text
+https://platform-docs.sarj.ai/text-to-speech
+https://platform-docs.sarj.ai/webhooks
